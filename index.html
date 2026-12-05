@@ -1,0 +1,1934 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulado — Química Orgânica completa (ENEM + prova)</title>
+<style>
+  :root{
+    --bg:#f5f6fa;
+    --card:#ffffff;
+    --ink:#1a1c23;
+    --muted:#6b7280;
+    --line:#e3e6ee;
+    --accent:#4f46e5;
+    --accent-soft:#eef0ff;
+    --ok:#15803d;
+    --ok-soft:#e9f8ef;
+    --ok-line:#b7e4c7;
+    --no:#b91c1c;
+    --no-soft:#fdecec;
+    --no-line:#f3bcbc;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:840px;margin:0 auto;padding:28px 18px 80px}
+
+  header.top{margin-bottom:22px}
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-size:clamp(22px,3.4vw,30px);line-height:1.2;margin:6px 0 6px;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:14px;margin:0}
+
+  .bar{
+    position:sticky;top:0;z-index:5;
+    background:rgba(245,246,250,.92);
+    backdrop-filter:blur(8px);
+    padding:12px 0 10px;margin:-4px 0 18px;
+    border-bottom:1px solid var(--line);
+  }
+  .bar-inner{max-width:840px;margin:0 auto;padding:0 18px;display:flex;align-items:center;gap:14px}
+  .track{flex:1;height:7px;border-radius:99px;background:#e4e7f0;overflow:hidden}
+  .fill{height:100%;width:0%;background:linear-gradient(90deg,#6366f1,#8b5cf6);transition:width .35s ease}
+  .count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .count b{color:var(--ink)}
+
+  .timer{
+    font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+    font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;
+    padding:4px 10px;border-radius:9px;white-space:nowrap;
+    background:#fff;border:1.5px solid var(--line);color:var(--ink);
+  }
+  .timer::before{content:"⏱ ";font-size:12.5px;opacity:.5;font-weight:400}
+  .timer.warn{border-color:#efd08f;background:#fffaf0;color:#a16207}
+  .timer.danger{border-color:#f3bcbc;background:var(--no-soft);color:var(--no);animation:pulse 1.5s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+  .timer.hidden{display:none}
+
+  .start-rules{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-direction:column;gap:10px}
+  .start-rules li{font-size:14.5px;line-height:1.5;color:#3b4051;padding-left:22px;position:relative}
+  .start-rules li::before{content:"›";position:absolute;left:5px;top:-1px;color:var(--accent);font-weight:800;font-size:17px}
+  .big{font-size:16px;padding:15px 28px;width:100%}
+  .banner{
+    margin:0 0 16px;padding:11px 14px;border-radius:10px;
+    background:var(--no-soft);border:1px solid var(--no-line);color:var(--no);
+    font-size:14px;font-weight:600;
+  }
+  .meta-row{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 0;font-size:13.5px;color:var(--muted)}
+  .meta-row b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+  /* ---------- painel de registro de tentativas ---------- */
+  .log{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:12px 14px;margin:0 0 16px;box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .log-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .log-title{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .log-badges{display:flex;gap:6px;flex-wrap:wrap;flex:1;min-width:0}
+  .badge{
+    font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;
+    background:#f0f2f8;color:#4b5060;white-space:nowrap;font-variant-numeric:tabular-nums;
+  }
+  .badge.zero{opacity:.45}
+  .badge.warn{background:#fff6e5;color:#a16207}
+  .badge.bad{background:var(--no-soft);color:var(--no)}
+  .badge.good{background:var(--ok-soft);color:var(--ok)}
+  .log-toggle{
+    font-size:12px;font-weight:600;padding:5px 11px;border-radius:8px;cursor:pointer;
+    background:#fff;border:1px solid var(--line);color:#4b5060;font-family:inherit;
+  }
+  .log-toggle:hover{border-color:#c3c8f5;color:var(--accent)}
+  .log-note{
+    margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--no);
+    background:var(--no-soft);border:1px solid var(--no-line);border-radius:9px;padding:8px 11px;
+  }
+  .log-note b{font-variant-numeric:tabular-nums}
+  .log-list{
+    list-style:none;margin:11px 0 0;padding:0;display:flex;flex-direction:column;
+    gap:0;max-height:190px;overflow-y:auto;
+  }
+  .log-list[hidden]{display:none}
+  .log-list li{
+    display:flex;gap:9px;align-items:baseline;font-size:13px;line-height:1.4;
+    padding:7px 0;border-bottom:1px dashed #edf0f7;color:#3b4051;
+  }
+  .log-list li:last-child{border-bottom:0}
+  .log-time{font-family:ui-monospace,monospace;font-size:11.5px;color:var(--muted);flex:0 0 auto}
+  .log-tipo{font-weight:700;flex:0 0 auto}
+  .log-tipo.iniciou{color:var(--accent)}
+  .log-tipo.reiniciou{color:#a16207}
+  .log-tipo.interrompeu{color:var(--no)}
+  .log-tipo.concluiu{color:var(--ok)}
+  .log-tipo.tempo{color:var(--no)}
+  .log-nota{color:var(--muted);font-size:12.5px}
+  .log-foot{display:flex;justify-content:flex-end;margin-top:11px}
+  .log-foot[hidden]{display:none}
+  .log-clear{
+    font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:7px;cursor:pointer;
+    background:none;border:1px solid var(--line);color:var(--muted);font-family:inherit;
+  }
+  .log-clear:hover{border-color:var(--no-line);color:var(--no)}
+
+  /* ---------- confirmacao antes de revelar ---------- */
+  .opt.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 3px rgba(79,70,229,.12)}
+  .opt.sel .key{background:var(--accent);color:#fff}
+  .confirm{
+    margin-top:16px;padding:14px 16px;border-radius:12px;
+    border:1.5px dashed var(--accent);background:#f8f9ff;animation:in .18s ease;
+  }
+  .confirm-q{font-size:14.5px;line-height:1.5;color:#33384a;margin:0 0 12px}
+  .confirm-q b{color:var(--ink)}
+  .confirm-q .pick{
+    display:block;margin-top:6px;font-weight:600;color:var(--ink);
+    background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;
+  }
+  .confirm-btns{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap}
+  .confirm-btns .btn{padding:9px 18px;font-size:14.5px}
+  .danger-btn{background:var(--no);border-color:var(--no)}
+  .danger-btn:hover{background:#991b1b}
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:24px 24px 20px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -18px rgba(16,24,40,.18);
+  }
+  .chip{
+    display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--accent);background:var(--accent-soft);
+    padding:4px 10px;border-radius:99px;margin-bottom:14px;
+  }
+  .q{font-size:17.5px;line-height:1.6;margin:0 0 6px;font-weight:500}
+  .q strong{font-weight:700}
+
+  .formula{
+    font-family:"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;
+    font-size:15px;line-height:1.45;
+    background:#f8f9fc;border:1px dashed #d6dae7;border-radius:10px;
+    padding:14px 16px;margin:14px 0 4px;
+    white-space:pre;overflow-x:auto;color:#242736;
+  }
+  .formula .lbl{display:block;font-family:inherit;font-size:11.5px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+
+  /* ---------- figura (diagrama SVG da questao/aula) ---------- */
+  .figura{
+    margin:16px 0 4px;padding:14px 12px 10px;
+    background:#fbfcff;border:1px solid var(--line);border-radius:12px;
+    text-align:center;
+  }
+  .figura svg{max-width:100%;height:auto;display:block;margin:0 auto}
+  .figura .cap{
+    display:block;margin-top:9px;font-size:12.5px;line-height:1.5;
+    color:var(--muted);text-align:center;
+  }
+  .lesson-body .figura{margin:0 0 16px}
+
+  /* ---------- botao "aprender o assunto" ---------- */
+  .lesson-btn{
+    display:flex;align-items:center;gap:9px;width:100%;
+    margin-top:14px;padding:12px 15px;
+    background:linear-gradient(135deg,#4f46e5,#7c3aed);
+    color:#fff;border:0;border-radius:11px;cursor:pointer;
+    font-family:inherit;font-size:14.5px;font-weight:700;text-align:left;
+    box-shadow:0 2px 10px -3px rgba(79,70,229,.5);
+    transition:transform .08s,box-shadow .15s;
+  }
+  .lesson-btn:hover{box-shadow:0 4px 16px -3px rgba(79,70,229,.6)}
+  .lesson-btn:active{transform:scale(.994)}
+  .lesson-btn .ico{
+    flex:0 0 26px;height:26px;border-radius:8px;
+    background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:14px;
+  }
+  .lesson-btn .lbl{flex:1;min-width:0}
+  .lesson-btn .lbl small{display:block;font-weight:500;opacity:.85;font-size:12px;margin-top:1px}
+  .lesson-btn .arrow{opacity:.7;font-size:16px;flex:0 0 auto}
+
+  /* ---------- modal da aula ---------- */
+  .modal{
+    position:fixed;inset:0;z-index:60;display:none;
+    background:rgba(16,18,28,.55);backdrop-filter:blur(3px);
+    padding:24px 16px;overflow-y:auto;
+  }
+  .modal.open{display:block;animation:fadeIn .16s ease}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .lesson{
+    max-width:720px;margin:0 auto;background:#fff;border-radius:16px;
+    box-shadow:0 24px 60px -20px rgba(0,0,0,.45);overflow:hidden;
+    animation:up .22s cubic-bezier(.2,.8,.3,1);
+  }
+  @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .lesson-head{
+    padding:20px 22px 16px;border-bottom:1px solid var(--line);
+    background:linear-gradient(135deg,#f5f4ff,#faf9ff);
+    display:flex;align-items:flex-start;gap:12px;
+  }
+  .lesson-head .eyebrow{
+    font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--accent);font-weight:800;margin:0 0 5px;
+  }
+  .lesson-head h2{
+    margin:0;font-size:19px;line-height:1.25;letter-spacing:-.01em;flex:1;
+  }
+  .lesson-close{
+    flex:0 0 32px;height:32px;border-radius:9px;border:1px solid #ddd9f5;
+    background:#fff;color:#5b5871;font-size:17px;cursor:pointer;line-height:1;
+    display:grid;place-items:center;font-family:inherit;
+  }
+  .lesson-close:hover{border-color:var(--accent);color:var(--accent)}
+  .lesson-body{padding:20px 22px 24px}
+  .lesson-resumo{
+    font-size:15px;line-height:1.6;color:#33384a;
+    background:#f7f8fc;border-left:3px solid var(--accent);
+    padding:12px 15px;border-radius:0 9px 9px 0;margin:0 0 20px;
+  }
+  .lesson-body h3{
+    font-size:14px;letter-spacing:.02em;text-transform:uppercase;
+    color:var(--accent);margin:24px 0 8px;font-weight:800;
+  }
+  .lesson-body h3:first-of-type{margin-top:0}
+  .lesson-body p{font-size:15px;line-height:1.65;color:#2f3444;margin:0 0 12px}
+  .lesson-body ul{margin:0 0 14px;padding-left:20px}
+  .lesson-body li{font-size:15px;line-height:1.6;color:#2f3444;margin-bottom:7px}
+  .lesson-form{
+    font-family:"Cascadia Mono",Consolas,monospace;font-size:16px;font-weight:600;
+    background:#111827;color:#e5e7eb;border-radius:10px;
+    padding:14px 16px;margin:0 0 14px;text-align:center;overflow-x:auto;
+  }
+  .lesson-form .leg{
+    display:block;font-family:inherit;font-size:11.5px;font-weight:400;
+    color:#9ca3af;margin-top:7px;letter-spacing:.02em;
+  }
+  .lesson-hi{
+    background:#eef0ff;border:1px solid #d7d9f7;border-radius:10px;
+    padding:12px 14px;margin:0 0 14px;font-size:14.5px;line-height:1.55;
+    color:#3b3f57;font-weight:500;
+  }
+  .lesson-hi::before{content:"💡 ";font-weight:400}
+  .lesson-erros{
+    margin:6px 0 0;padding:14px 16px;background:var(--no-soft);
+    border:1px solid var(--no-line);border-radius:10px;
+  }
+  .lesson-erros .tit{
+    font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--no);font-weight:800;margin:0 0 8px;
+  }
+  .lesson-erros ul{margin:0;padding-left:18px}
+  .lesson-erros li{font-size:14px;color:#7f1d1d;margin-bottom:5px;line-height:1.5}
+  .lesson-foot{
+    display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;
+    padding:16px 22px;border-top:1px solid var(--line);background:#fbfbfe;
+  }
+
+  .opts{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-direction:column;gap:10px}
+  .opt{
+    display:flex;gap:12px;align-items:flex-start;
+    border:1.5px solid var(--line);border-radius:12px;
+    padding:13px 15px;cursor:pointer;background:#fff;
+    transition:border-color .15s,background .15s,transform .06s;
+    font-size:15.5px;line-height:1.5;text-align:left;
+  }
+  .opt:hover:not(.locked){border-color:#c3c8f5;background:#fbfbff}
+  .opt:active:not(.locked){transform:scale(.997)}
+  .opt .key{
+    flex:0 0 26px;height:26px;border-radius:8px;background:#f0f2f8;color:#4b5060;
+    display:flex;align-items:center;justify-content:center;
+    font-size:12.5px;font-weight:700;font-family:ui-monospace,monospace;
+  }
+  .opt .txt{flex:1}
+  .opt.locked{cursor:default}
+  .opt.correct{border-color:var(--ok-line);background:var(--ok-soft)}
+  .opt.correct .key{background:#cdeedd;color:var(--ok)}
+  .opt.wrong{border-color:var(--no-line);background:var(--no-soft)}
+  .opt.wrong .key{background:#f8cfcf;color:var(--no)}
+  .opt.dim{opacity:.62}
+  .mark{font-weight:800;margin-left:auto;flex:0 0 auto;font-size:15px}
+  .opt.correct .mark{color:var(--ok)}
+  .opt.wrong .mark{color:var(--no)}
+
+  .fb{
+    margin-top:20px;border-top:1px solid var(--line);padding-top:18px;
+    animation:in .22s ease;
+  }
+  @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .verdict{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;margin-bottom:10px}
+  .verdict.ok{color:var(--ok)}
+  .verdict.no{color:var(--no)}
+  .concept{font-size:14.5px;color:#33384a;background:#f8f9fc;border-left:3px solid var(--accent);
+    border-radius:0 8px 8px 0;padding:10px 14px;margin:0 0 14px}
+  .why{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px}
+  .why li{font-size:14.5px;line-height:1.55;padding-left:26px;position:relative;color:#3b4051}
+  .why li::before{position:absolute;left:0;top:0;font-weight:800}
+  .why li.good::before{content:"✓";color:var(--ok)}
+  .why li.bad::before{content:"✕";color:var(--no)}
+  .why li b.lbl{display:inline-block;font-family:ui-monospace,monospace;font-size:12.5px;
+    background:#eef0f6;color:#40465a;border-radius:5px;padding:0 5px;margin-right:5px}
+  .why li.picked{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 10px 8px 30px;color:var(--ink)}
+  .why li.picked::before{left:10px;top:8px}
+
+  .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+  button{font-family:inherit;font-size:15px;font-weight:600;border-radius:11px;cursor:pointer;transition:.15s}
+  .btn{background:var(--accent);color:#fff;border:1px solid var(--accent);padding:11px 22px}
+  .btn:hover{background:#4338ca}
+  .btn:disabled{background:#c9ccd8;border-color:#c9ccd8;cursor:not-allowed}
+  .btn.ghost{background:#fff;color:#3b4051;border:1.5px solid var(--line)}
+  .btn.ghost:hover{border-color:#c3c8f5;color:var(--accent)}
+  .hint{font-size:12.5px;color:var(--muted);margin-right:auto;align-self:center}
+
+  /* resultado */
+  .score{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:6px 0 4px}
+  .ring{
+    --p:0;
+    width:104px;height:104px;border-radius:50%;flex:0 0 auto;
+    background:conic-gradient(var(--accent) calc(var(--p)*1%),#e7e9f2 0);
+    display:grid;place-items:center;
+  }
+  .ring span{width:82px;height:82px;border-radius:50%;background:#fff;display:grid;place-items:center;
+    font-size:23px;font-weight:800;letter-spacing:-.02em}
+  .score-txt h2{margin:0 0 4px;font-size:21px;letter-spacing:-.01em}
+  .score-txt p{margin:0;color:var(--muted);font-size:14.5px}
+  table{width:100%;border-collapse:collapse;margin:20px 0 4px;font-size:14.5px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+  th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  td.num{font-variant-numeric:tabular-nums;text-align:right;width:70px}
+  .pill{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px}
+  .pill.ok{background:var(--ok-soft);color:var(--ok)}
+  .pill.mid{background:#fff6e5;color:#a16207}
+  .pill.no{background:var(--no-soft);color:var(--no)}
+  .rev-list{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+  .rev-list li{font-size:14.5px;background:#fbfbfe;border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+  .rev-list b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+  footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:26px}
+  @media (max-width:520px){
+    .wrap{padding:20px 12px 60px}
+    .card{padding:18px 15px 16px;border-radius:13px}
+    .q{font-size:16.5px}
+    .opt{font-size:15px;padding:12px 12px}
+    .bar-inner{padding:0 12px}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-inner">
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <div class="count" id="count"><b>1</b> / 26</div>
+    <div class="timer hidden" id="timer">50:00</div>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="kicker">Química Orgânica · 2º ano + ENEM</div>
+    <h1>Simulado completo de Química Orgânica</h1>
+    <p class="sub">Baseado na lista do Prof. Rafael Lopes. Ao responder, você vê a correta e o motivo do erro de cada alternativa.</p>
+  </header>
+
+  <div class="log" id="log">
+    <div class="log-head">
+      <span class="log-title">Registro de tentativas</span>
+      <div class="log-badges" id="logBadges"></div>
+      <button class="log-toggle" id="logToggle" type="button">Histórico</button>
+    </div>
+    <p class="log-note" id="logNote" hidden></p>
+    <ul class="log-list" id="logList" hidden></ul>
+    <div class="log-foot" id="logFoot" hidden>
+      <button class="log-clear" id="logClear" type="button">Apagar histórico</button>
+    </div>
+  </div>
+
+  <main id="stage"></main>
+
+<div class="modal" id="modal">
+  <div class="lesson" id="lesson"></div>
+</div>
+
+  <footer>Simulado gerado a partir das suas duas folhas de exercícios · funciona offline</footer>
+</div>
+
+<script>
+/* ============================================================
+   SIMULADO DE QUIMICA ORGANICA COMPLETA — dados
+   Fontes: folha de revisao (Prof. Rafael Lopes, Firjan SESI 2o ano),
+   video "TODA A QUIMICA ORGANICA em 25 min" (chemistry maps) e
+   questoes reais do ENEM (citadas com ano no enunciado/porque).
+   Figuras: SVG embutido (offline). Convencao: linha=ligacao, H implicito.
+   ============================================================ */
+
+// grupos funcionais — mapa visual das principais funcoes oxigenadas/nitrogenadas
+const SVG_FUNCOES = `
+<div class="figura">
+<svg viewBox="0 0 400 230" role="img" aria-label="Principais grupos funcionais da quimica organica">
+  <text x="10" y="24" fill="#4338ca" font-size="12" font-weight="700">GRUPOS FUNCIONAIS</text>
+  <text x="14" y="52" fill="#4b5060" font-size="12">Alcool</text>     <text x="110" y="52" fill="#15803d" font-size="13" font-weight="700">R&#8211;OH</text>
+  <text x="14" y="78" fill="#4b5060" font-size="12">Aldeido</text>    <text x="110" y="78" fill="#15803d" font-size="13" font-weight="700">R&#8211;CHO</text>
+  <text x="14" y="104" fill="#4b5060" font-size="12">Cetona</text>    <text x="110" y="104" fill="#15803d" font-size="13" font-weight="700">R&#8211;CO&#8211;R'</text>
+  <text x="14" y="130" fill="#4b5060" font-size="12">Ac. carbox.</text><text x="110" y="130" fill="#b91c1c" font-size="13" font-weight="700">R&#8211;COOH</text>
+  <text x="14" y="156" fill="#4b5060" font-size="12">Ester</text>     <text x="110" y="156" fill="#15803d" font-size="13" font-weight="700">R&#8211;COO&#8211;R'</text>
+  <text x="14" y="182" fill="#4b5060" font-size="12">Eter</text>      <text x="110" y="182" fill="#15803d" font-size="13" font-weight="700">R&#8211;O&#8211;R'</text>
+  <text x="210" y="52" fill="#4b5060" font-size="12">Amina</text>     <text x="280" y="52" fill="#4f46e5" font-size="13" font-weight="700">R&#8211;NH&#8322;</text>
+  <text x="210" y="78" fill="#4b5060" font-size="12">Amida</text>     <text x="280" y="78" fill="#4f46e5" font-size="13" font-weight="700">R&#8211;CO&#8211;NH&#8322;</text>
+  <text x="210" y="104" fill="#4b5060" font-size="12">Fenol</text>    <text x="280" y="104" fill="#15803d" font-size="13" font-weight="700">Ar&#8211;OH</text>
+  <line x1="202" y1="120" x2="202" y2="200" stroke="#e3e6ee" stroke-width="1"/>
+  <text x="212" y="136" fill="#6b7280" font-size="11">R = cadeia de carbono</text>
+  <text x="212" y="154" fill="#6b7280" font-size="11">Ar = anel aromatico</text>
+  <text x="212" y="172" fill="#6b7280" font-size="11">carbonila = C=O</text>
+  <text x="212" y="190" fill="#6b7280" font-size="11">carboxila = COOH</text>
+</svg>
+<span class="cap">O oxigenio e o nitrogenio (heteroatomos) montam os grupos funcionais. A <b>posicao</b> do O decide a funcao: OH na ponta de C saturado = alcool; C=O no meio = cetona; C=O na ponta = aldeido; COOH = acido.</span>
+</div>`;
+
+// anel benzenico (aromatico)
+const SVG_BENZENO = `
+<div class="figura">
+<svg viewBox="0 0 200 190" role="img" aria-label="Anel benzenico: seis carbonos com duplas alternadas, representado pelo circulo central">
+  <polygon points="100,30 152,60 152,120 100,150 48,120 48,60" fill="none" stroke="#4b5060" stroke-width="2.5"/>
+  <circle cx="100" cy="90" r="30" fill="none" stroke="#4f46e5" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <text x="92" y="178" fill="#6b7280" font-size="13">C&#8326;H&#8326;</text>
+</svg>
+<span class="cap">Anel benzenico: 6 carbonos num ciclo com 3 duplas <b>alternadas</b> (o circulo representa essa ressonancia). E a marca dos compostos <b>aromaticos</b>. Benzeno = C&#8326;H&#8326;.</span>
+</div>`;
+
+// combustao completa x incompleta (GNV / metano)
+const SVG_COMBUSTAO = `
+<div class="figura">
+<svg viewBox="0 0 360 180" role="img" aria-label="Combustao completa e incompleta do metano">
+  <text x="10" y="22" fill="#4338ca" font-size="12" font-weight="700">COMBUSTAO DO METANO (GNV)</text>
+  <text x="14" y="60" fill="#15803d" font-size="12" font-weight="700">Completa (muito O&#8322;):</text>
+  <text x="24" y="84" fill="#242736" font-size="13">CH&#8324; + 2 O&#8322; &#8594; CO&#8322; + 2 H&#8322;O</text>
+  <text x="24" y="104" fill="#6b7280" font-size="11">gas carbonico + agua + muita energia</text>
+  <text x="14" y="140" fill="#b91c1c" font-size="12" font-weight="700">Incompleta (pouco O&#8322;):</text>
+  <text x="24" y="164" fill="#242736" font-size="13">CH&#8324; &#8594; CO (ou C, fuligem) + H&#8322;O</text>
+</svg>
+<span class="cap">Hidrocarboneto + O&#8322; sempre tenta dar CO&#8322; + H&#8322;O (completa). Faltando O&#8322;, sai <b>CO</b> (toxico) ou <b>C</b> (fuligem) e libera menos energia. Balancear: conte C, depois H, depois O.</span>
+</div>`;
+
+// isomeria cis-trans (geometrica)
+const SVG_ISOMERIA = `
+<div class="figura">
+<svg viewBox="0 0 320 180" role="img" aria-label="Isomeria geometrica cis e trans numa ligacao dupla">
+  <text x="60" y="24" fill="#4338ca" font-size="12" font-weight="700">CIS</text>
+  <text x="230" y="24" fill="#4338ca" font-size="12" font-weight="700">TRANS</text>
+  <line x1="40" y1="90" x2="110" y2="90" stroke="#4b5060" stroke-width="3"/>
+  <line x1="40" y1="96" x2="110" y2="96" stroke="#4b5060" stroke-width="3"/>
+  <text x="30" y="70" fill="#15803d" font-size="12" font-weight="700">CH&#8323;</text>
+  <text x="104" y="70" fill="#15803d" font-size="12" font-weight="700">CH&#8323;</text>
+  <text x="30" y="124" fill="#6b7280" font-size="12">H</text>
+  <text x="108" y="124" fill="#6b7280" font-size="12">H</text>
+  <text x="34" y="150" fill="#6b7280" font-size="11">iguais do MESMO lado</text>
+  <line x1="210" y1="90" x2="280" y2="90" stroke="#4b5060" stroke-width="3"/>
+  <line x1="210" y1="96" x2="280" y2="96" stroke="#4b5060" stroke-width="3"/>
+  <text x="200" y="70" fill="#15803d" font-size="12" font-weight="700">CH&#8323;</text>
+  <text x="274" y="124" fill="#15803d" font-size="12" font-weight="700">CH&#8323;</text>
+  <text x="204" y="124" fill="#6b7280" font-size="12">H</text>
+  <text x="278" y="70" fill="#6b7280" font-size="12">H</text>
+  <text x="188" y="150" fill="#6b7280" font-size="10.5">iguais em lados OPOSTOS</text>
+</svg>
+<span class="cap">Isomeria geometrica (cis-trans): so existe quando ha dupla ligacao (sem giro) e cada carbono da dupla tem dois grupos diferentes. <b>Cis</b> = iguais do mesmo lado; <b>trans</b> = em lados opostos.</span>
+</div>`;
+
+// classificacao da cadeia carbonica (4 criterios)
+const SVG_CADEIAS = `
+<div class="figura">
+<svg viewBox="0 0 360 170" role="img" aria-label="Os quatro criterios de classificacao de cadeia carbonica">
+  <text x="10" y="22" fill="#4338ca" font-size="12" font-weight="700">CLASSIFICAR A CADEIA — 4 PERGUNTAS</text>
+  <text x="14" y="52" fill="#242736" font-size="12">1) Fecha em anel?</text>   <text x="180" y="52" fill="#6b7280" font-size="12">fechada x aberta</text>
+  <text x="14" y="80" fill="#242736" font-size="12">2) Tem ramo (3+ pontas)?</text><text x="180" y="80" fill="#6b7280" font-size="12">ramificada x normal</text>
+  <text x="14" y="108" fill="#242736" font-size="12">3) Tem dupla/tripla?</text>  <text x="180" y="108" fill="#6b7280" font-size="12">insaturada x saturada</text>
+  <text x="14" y="136" fill="#242736" font-size="12">4) Heteroatomo ENTRE C?</text><text x="180" y="136" fill="#6b7280" font-size="12">heterogenea x homogenea</text>
+</svg>
+<span class="cap">Toda cadeia responde as 4 perguntas. Cuidado no criterio 4: o heteroatomo (O, N, S) so torna a cadeia heterogenea quando esta <b>entre</b> dois carbonos; na ponta (alcool, aldeido), a cadeia e homogenea.</span>
+</div>`;
+
+const QUESTIONS = [
+  {
+    tema: "História da Química Orgânica",
+    enunciado: "Por volta de 1858, Kekulé e Couper estabeleceram as bases da Química Orgânica. Qual alternativa traduz corretamente um postulado desses cientistas?",
+    conceito: "Os postulados de Kekulé/Couper: o carbono é <b>tetravalente</b> (faz 4 ligações), suas quatro valências são <b>iguais</b> e ele forma <b>cadeias</b> ligando-se a si mesmo. 🧠 Bizu: carbono = 4 mãos iguais que dão as mãos a outros carbonos.",
+    licao: "historia",
+    alternativas: [
+      {t:"O carbono é tetravalente: forma quatro ligações e suas quatro valências são iguais.", ok:true,
+       porque:"É o postulado central de Kekulé/Couper — tetravalência + equivalência das valências + capacidade de formar cadeias."},
+      {t:"A Química Orgânica estuda apenas compostos extraídos de seres vivos.", ok:false,
+       porque:"Essa é a definição vitalista, já superada. Hoje orgânica = química do carbono, inclusive sintéticos (plásticos, fármacos)."},
+      {t:"Os compostos orgânicos precisam de uma força vital para serem sintetizados.", ok:false,
+       porque:"É o vitalismo de Berzelius, derrubado pela síntese da ureia por Wöhler (1828). Não é postulado de Kekulé."},
+      {t:"A síntese de um composto orgânico a partir de inorgânicos não tem relação com a área.", ok:false,
+       porque:"Tem relação direta: a ureia de Wöhler (1828) fundou a química orgânica moderna. Mas isso é Wöhler, não um postulado de 1858."},
+      {t:"\"Na natureza nada se cria, nada se perde, tudo se transforma.\"", ok:false,
+       porque:"Frase de Lavoisier sobre conservação da massa — nada a ver com a estrutura do carbono."}
+    ]
+  },
+  {
+    tema: "História da Química Orgânica",
+    enunciado: "Em 1828, Friedrich Wöhler obteve ureia (orgânica) a partir de cianato de amônio (inorgânico). A importância histórica desse experimento foi:",
+    conceito: "Wöhler produziu um composto orgânico em laboratório, sem nenhum ser vivo, derrubando a <b>teoria da força vital</b> (vitalismo). 🧠 Bizu: ureia de Wöhler = a 'certidão de nascimento' da química orgânica moderna.",
+    licao: "historia",
+    alternativas: [
+      {t:"Mostrar que compostos orgânicos podem ser sintetizados a partir de inorgânicos, derrubando o vitalismo.", ok:true,
+       porque:"É o marco: orgânico passou a significar 'composto do carbono', e não 'de origem viva'."},
+      {t:"Provar que a ureia não contém carbono.", ok:false,
+       porque:"A ureia é CO(NH₂)₂ — tem carbono. É orgânica justamente por isso."},
+      {t:"Demonstrar que só seres vivos produzem ureia.", ok:false,
+       porque:"O contrário: Wöhler a produziu fora de qualquer organismo."},
+      {t:"Estabelecer a tetravalência do carbono.", ok:false,
+       porque:"A tetravalência veio com Kekulé/Couper, ~30 anos depois."},
+      {t:"Provar que todo composto com carbono é orgânico.", ok:false,
+       porque:"Falso: CO₂, CO, carbonatos e grafite têm carbono e são inorgânicos."}
+    ]
+  },
+  {
+    tema: "Hibridização e ligações",
+    enunciado: "Um átomo de carbono que faz uma ligação dupla e duas ligações simples apresenta hibridização:",
+    conceito: "Conte os grupos ligados ao carbono (não os elétrons): 4 ligações simples → <b>sp³</b>; 1 dupla + 2 simples → <b>sp²</b>; 1 tripla + 1 simples (ou 2 duplas) → <b>sp</b>. 🧠 Bizu: o número após 'sp' = (ligações simples − 1) no carbono; ou conte 'nuvens': 4→sp³, 3→sp², 2→sp.",
+    licao: "ligacoes",
+    alternativas: [
+      {t:"sp²", ok:true,
+       porque:"Uma dupla + duas simples = 3 regiões de elétrons ao redor → geometria trigonal plana → sp²."},
+      {t:"sp³", ok:false,
+       porque:"sp³ é o carbono com 4 ligações simples (4 regiões, tetraédrico), sem duplas."},
+      {t:"sp", ok:false,
+       porque:"sp é o carbono com uma tripla (ou duas duplas): só 2 regiões de elétrons, linear."},
+      {t:"sp⁴", ok:false,
+       porque:"Não existe hibridização sp⁴ para o carbono — o máximo é sp³ (4 orbitais)."},
+      {t:"dsp²", ok:false,
+       porque:"Hibridização com orbital d não ocorre no carbono do 2º período; é coisa de metais de transição."}
+    ]
+  },
+  {
+    tema: "Fórmulas estruturais",
+    enunciado: "Na fórmula em bastão (linha em ziguezague), cada vértice ou extremidade da linha representa:",
+    conceito: "Na fórmula em bastão, omitem-se os C e os H ligados a carbono: cada <b>ponta e cada dobra</b> é um carbono, e os hidrogênios são os que faltam para completar as 4 ligações. 🧠 Bizu: 'quina ou ponta = carbono'; o H é invisível, mas está lá.",
+    licao: "ligacoes",
+    alternativas: [
+      {t:"um átomo de carbono (com os hidrogênios implícitos).", ok:true,
+       porque:"É a convenção da fórmula em bastão: vértices/pontas = carbonos; H ligados a C não se desenham."},
+      {t:"um átomo de hidrogênio.", ok:false,
+       porque:"O hidrogênio ligado ao carbono é justamente o que NÃO se escreve na fórmula em bastão."},
+      {t:"uma ligação dupla.", ok:false,
+       porque:"Dupla ligação aparece como traço duplo; o vértice sozinho é só um carbono."},
+      {t:"um par de elétrons livre.", ok:false,
+       porque:"Par de elétrons não é representado por vértice; isso é fórmula de Lewis."},
+      {t:"um grupo funcional.", ok:false,
+       porque:"Grupos funcionais (O, N etc.) aparecem escritos; o vértice simples é carbono."}
+    ]
+  },
+  {
+    tema: "Classificação de carbonos",
+    enunciado: "No 2,2,4-trimetilpentano (componente da gasolina), os números de carbonos primários, secundários, terciários e quaternários são, respectivamente:",
+    figura: SVG_CADEIAS,
+    estrutura: "CH₃–C(CH₃)₂–CH₂–CH(CH₃)–CH₃",
+    conceito: "Classifica-se o carbono por quantos <b>outros carbonos</b> ele toca: 1=primário, 2=secundário, 3=terciário, 4=quaternário. 🧠 Bizu: conte só vizinhos de carbono (H não vale); some tudo e confira com o total de C da molécula.",
+    licao: "carbonos",
+    alternativas: [
+      {t:"5, 1, 1 e 1", ok:true,
+       porque:"5 primários (C1, C5 e as 3 metilas), 1 secundário (C3, o CH₂), 1 terciário (C4) e 1 quaternário (C2). Soma = 8 carbonos."},
+      {t:"4, 2, 1 e 1", ok:false,
+       porque:"Só há um CH₂ interno (1 secundário) e são 5 primários, não 4."},
+      {t:"5, 1, 2 e 0", ok:false,
+       porque:"Existe sim um quaternário (C2, com duas metilas) e só um terciário (C4)."},
+      {t:"3, 1, 1 e 1", ok:false,
+       porque:"São 5 primários (as pontas C1/C5 mais as três metilas), não 3."},
+      {t:"6, 1, 1 e 0", ok:false,
+       porque:"Não há 6 primários nem falta o quaternário — o C2 tem quatro vizinhos carbono."}
+    ]
+  },
+  {
+    tema: "Classificação de cadeias",
+    enunciado: "(FES-MT) A cadeia do composto H₃C–O–CH₂–CH₃ (metoximetano / éter) é classificada como:",
+    figura: SVG_CADEIAS,
+    conceito: "São 4 critérios independentes: aberta/fechada, normal/ramificada, saturada/insaturada e homogênea/heterogênea. O oxigênio ENTRE dois carbonos torna a cadeia <b>heterogênea</b>. 🧠 Bizu: heteroátomo no MEIO = heterogênea; na ponta = homogênea.",
+    licao: "cadeias",
+    alternativas: [
+      {t:"aberta, normal, saturada e heterogênea.", ok:true,
+       porque:"Sem anel (aberta), sem ramo (normal), só ligações simples (saturada) e com O entre carbonos (heterogênea)."},
+      {t:"aberta, normal, saturada e homogênea.", ok:false,
+       porque:"Erra no 4º critério: o O está ENTRE os carbonos, então a cadeia é heterogênea."},
+      {t:"fechada, ramificada, insaturada e homogênea.", ok:false,
+       porque:"Erra em tudo: não há anel, nem ramo, nem insaturação, e há heteroátomo no meio."},
+      {t:"aberta, ramificada, saturada e heterogênea.", ok:false,
+       porque:"Não é ramificada: nenhum carbono tem três ou mais vizinhos carbono."},
+      {t:"aberta, normal, insaturada e heterogênea.", ok:false,
+       porque:"É saturada: só há ligações simples na molécula."}
+    ]
+  },
+  {
+    tema: "Classificação de cadeias",
+    enunciado: "(UFRGS) O citral, CH₃–C(CH₃)=CH–CH₂–CH₂–C(CH₃)=CH–CHO, tem cadeia classificada como:",
+    estrutura: "CH₃–C(CH₃)=CH–CH₂–CH₂–C(CH₃)=CH–CHO",
+    conceito: "O O do aldeído está na <b>ponta</b> (C=O terminal), fora da cadeia → homogênea. As duas duplas dão a insaturação; as duas metilas dão a ramificação. 🧠 Bizu: aldeído/álcool/ácido têm O na ponta → cadeia homogênea, apesar do oxigênio.",
+    licao: "cadeias",
+    alternativas: [
+      {t:"homogênea, insaturada e ramificada.", ok:true,
+       porque:"Só carbonos na cadeia (O terminal), duas duplas C=C e duas metilas ramificadas."},
+      {t:"homogênea, saturada e normal.", ok:false,
+       porque:"Tem duas duplas (insaturada) e duas metilas (ramificada)."},
+      {t:"homogênea, insaturada e aromática.", ok:false,
+       porque:"Aromática exige anel benzênico; o citral é de cadeia aberta."},
+      {t:"heterogênea, insaturada e ramificada.", ok:false,
+       porque:"A pegadinha: o O do aldeído é terminal, então a cadeia é homogênea, não heterogênea."},
+      {t:"heterogênea, saturada e aromática.", ok:false,
+       porque:"Erra em tudo: é homogênea, insaturada e acíclica."}
+    ]
+  },
+  {
+    tema: "Classificação de cadeias",
+    enunciado: "(UFV-MG) Considerando os compostos I) H₃C(CH₂)₃CH₃, II) C(CH₃)₃CH₂CH₃, III) H₃CCH₂CH(CH₃)₂, IV) CH₃CH₂CH(OH)CH₃, V) H₃CCHBrCHBrCH₃, são cadeias ramificadas:",
+    conceito: "Ramificada = tem carbono terciário ou quaternário (mais de duas pontas). Insaturação, heteroátomo e halogênio NÃO contam como ramificação. 🧠 Bizu: ramo = carbono que 'segura' 3 ou 4 outros carbonos.",
+    licao: "cadeias",
+    alternativas: [
+      {t:"II e III", ok:true,
+       porque:"II tem C quaternário (C(CH₃)₃) e III tem C terciário (CH(CH₃)₂). I é linear; IV e V só têm OH/Br numa cadeia reta."},
+      {t:"I e II", ok:false,
+       porque:"I (pentano) é cadeia normal, sem ramo; só II é ramificada entre as duas."},
+      {t:"II e IV", ok:false,
+       porque:"IV é cadeia normal com um OH — o grupo funcional não ramifica a cadeia."},
+      {t:"I, IV e V", ok:false,
+       porque:"I é normal; IV e V têm só substituintes (OH, Br) numa cadeia linear, não ramos de carbono."},
+      {t:"II, III, IV e V", ok:false,
+       porque:"IV e V não são ramificadas: OH e Br não são ramificações de carbono."}
+    ]
+  },
+  {
+    tema: "Testosterona (UERJ)",
+    enunciado: "(UERJ) A testosterona tem núcleo esteroidal com 4 anéis condensados. O número de carbonos terciários na molécula é:",
+    estrutura: "Núcleo esteroidal: 3 anéis de 6 + 1 de 5 · C=O no C3 · OH no C17 · metilas em C10 e C13",
+    conceito: "Nas junções dos anéis, 4 carbonos recebem 3 ligações C–C (terciários) e 2 recebem 4 (quaternários, os que seguram as metilas). 🧠 Bizu: nas junções, quem carrega metila é quaternário; os outros das junções são terciários.",
+    licao: "carbonos",
+    alternativas: [
+      {t:"4", ok:true,
+       porque:"Quatro carbonos de junção têm três vizinhos carbono (terciários). C10 e C13 têm quatro (quaternários)."},
+      {t:"2", ok:false,
+       porque:"2 é o número de carbonos quaternários (C10 e C13), não os terciários."},
+      {t:"6", ok:false,
+       porque:"6 é o total de carbonos de junção; dois deles são quaternários, então terciários são 4."},
+      {t:"5", ok:false,
+       porque:"Incluiria um carbono que na verdade é quaternário ou tem só dois vizinhos carbono."},
+      {t:"8", ok:false,
+       porque:"Não há oito carbonos com três vizinhos carbono nessa estrutura."}
+    ]
+  },
+  {
+    tema: "Funções orgânicas",
+    enunciado: "O grupo funcional hidroxila (–OH) ligado a um carbono saturado (que só faz ligações simples) caracteriza a função:",
+    figura: SVG_FUNCOES,
+    conceito: "–OH em carbono saturado = <b>álcool</b> (etanol). –OH em carbono de anel aromático = <b>fenol</b>. –OH em carbono insaturado (da dupla) = <b>enol</b>. 🧠 Bizu: OH + carbono 'normal' = áLcool; OH no aneL aromático = fenoL.",
+    licao: "funcoes",
+    alternativas: [
+      {t:"álcool", ok:true,
+       porque:"Hidroxila em carbono saturado é a definição de álcool — como no etanol (CH₃CH₂OH)."},
+      {t:"fenol", ok:false,
+       porque:"Fenol é a hidroxila ligada diretamente ao carbono de um anel aromático, não a carbono saturado qualquer."},
+      {t:"éter", ok:false,
+       porque:"Éter é oxigênio ENTRE dois carbonos (R–O–R'), não um OH."},
+      {t:"ácido carboxílico", ok:false,
+       porque:"Ácido carboxílico é a carboxila (–COOH): carbonila + hidroxila juntas, não só OH."},
+      {t:"aldeído", ok:false,
+       porque:"Aldeído é a carbonila (C=O) na ponta da cadeia, não a hidroxila."}
+    ]
+  },
+  {
+    tema: "Funções orgânicas",
+    enunciado: "Uma carbonila (C=O) localizada no MEIO da cadeia (entre dois carbonos) caracteriza a função:",
+    figura: SVG_FUNCOES,
+    conceito: "Carbonila no meio = <b>cetona</b> (propanona/acetona). Carbonila na ponta (ligada a H) = <b>aldeído</b>. 🧠 Bizu: ceto<b>N</b>a fica <b>N</b>o meio; al<b>D</b>eído fica na pon<b>D</b>a (ponta).",
+    licao: "funcoes",
+    alternativas: [
+      {t:"cetona", ok:true,
+       porque:"Carbonila entre dois carbonos é cetona — como a acetona (propanona), removedor de esmalte."},
+      {t:"aldeído", ok:false,
+       porque:"No aldeído a carbonila fica na ponta, ligada a um hidrogênio (R–CHO)."},
+      {t:"ácido carboxílico", ok:false,
+       porque:"Ácido tem carboxila (–COOH): a carbonila vem ligada a uma hidroxila."},
+      {t:"éster", ok:false,
+       porque:"Éster é R–COO–R': a carbonila ligada a um oxigênio que liga a outro carbono."},
+      {t:"álcool", ok:false,
+       porque:"Álcool é hidroxila (–OH), não carbonila (C=O)."}
+    ]
+  },
+  {
+    tema: "Funções orgânicas (ENEM)",
+    enunciado: "(ENEM 2012) Os biopesticidas piretrina e coronopilina são alternativas aos agrotóxicos. As funções orgânicas presentes SIMULTANEAMENTE nas duas estruturas (ambas com uma carbonila entre carbonos e um grupo R–COO–R', na coronopilina um éster cíclico) são:",
+    conceito: "Para achar funções 'em comum', liste os grupos de cada molécula e cruze. Atenção: <b>lactona</b> (éster cíclico) conta como éster. 🧠 Bizu: C=O entre carbonos = cetona; O=C–O–C = éster (mesmo em anel).",
+    licao: "funcoes",
+    alternativas: [
+      {t:"cetona e éster.", ok:true,
+       porque:"Gabarito ENEM 2012 (B). Ambas têm C=O no meio da cadeia (cetona) e o grupo R–COO–R' (éster; lactona na coronopilina)."},
+      {t:"éter e éster.", ok:false,
+       porque:"Nenhuma das moléculas tem éter (R–O–R'). O engano é confundir o O do éster com éter."},
+      {t:"álcool e cetona.", ok:false,
+       porque:"Só a coronopilina tem álcool; a piretrina não. Logo não é comum às duas."},
+      {t:"aldeído e cetona.", ok:false,
+       porque:"Não há aldeído (carbonila terminal com H) em nenhuma das duas."},
+      {t:"éter e ácido carboxílico.", ok:false,
+       porque:"Duplamente errada: não há éter nem ácido carboxílico nas estruturas."}
+    ]
+  },
+  {
+    tema: "Funções orgânicas",
+    enunciado: "O oxigênio ligado entre dois radicais orgânicos (R–O–R'), como no éter etílico usado antigamente como anestésico, caracteriza a função:",
+    figura: SVG_FUNCOES,
+    conceito: "<b>Éter</b> = oxigênio entre dois carbonos (R–O–R'). Não confundir com éster (R–COO–R', que tem também a carbonila). 🧠 Bizu: éter = só um O 'no meio', sem C=O; éster = O do meio + C=O.",
+    licao: "funcoes",
+    alternativas: [
+      {t:"éter", ok:true,
+       porque:"Um oxigênio simples entre dois carbonos é éter — como o etoxietano (éter etílico)."},
+      {t:"éster", ok:false,
+       porque:"Éster tem a carbonila (C=O) além do O no meio: R–COO–R'. O éter não tem carbonila."},
+      {t:"álcool", ok:false,
+       porque:"Álcool é –OH na ponta; o éter tem o O entre dois carbonos, sem hidrogênio nele."},
+      {t:"cetona", ok:false,
+       porque:"Cetona é carbonila (C=O) entre carbonos, não um oxigênio de ligação simples."},
+      {t:"amina", ok:false,
+       porque:"Amina tem nitrogênio (derivado da amônia), não oxigênio."}
+    ]
+  },
+  {
+    tema: "Funções orgânicas",
+    enunciado: "A ureia, CO(NH₂)₂, componente da urina e primeiro orgânico sintetizado por Wöhler, tem uma carbonila ligada a nitrogênio. Sua função orgânica é:",
+    conceito: "Carbonila (C=O) ligada a nitrogênio = <b>amida</b>. A ligação peptídica das proteínas é uma amida. 🧠 Bizu: ami<b>D</b>a = carbonila junto do N (o 'D' lembra a dupla C=O ao lado do N).",
+    licao: "funcoes",
+    alternativas: [
+      {t:"amida", ok:true,
+       porque:"C=O diretamente ligada ao nitrogênio é amida; a ureia é o exemplo clássico."},
+      {t:"amina", ok:false,
+       porque:"Amina é só N ligado a carbonos (derivado da amônia), sem a carbonila ao lado."},
+      {t:"ácido carboxílico", ok:false,
+       porque:"Ácido tem C=O ligada a OH (–COOH), não a nitrogênio."},
+      {t:"éster", ok:false,
+       porque:"Éster tem C=O ligada a O–C; na amida o átomo ao lado da carbonila é nitrogênio."},
+      {t:"cetona", ok:false,
+       porque:"Cetona é C=O entre dois carbonos, sem nitrogênio envolvido."}
+    ]
+  },
+  {
+    tema: "Funções orgânicas",
+    enunciado: "A carboxila (–COOH), presente no ácido acético do vinagre, confere à molécula caráter:",
+    figura: SVG_FUNCOES,
+    conceito: "A carboxila (–COOH) é uma carbonila + hidroxila juntas; o O eletronegativo facilita soltar o H⁺, por isso dá <b>acidez</b> (ácido carboxílico). 🧠 Bizu: COOH = o 'H' da ponta sai fácil = ácido.",
+    licao: "funcoes",
+    alternativas: [
+      {t:"ácido (libera H⁺ com facilidade).", ok:true,
+       porque:"A carboxila estabiliza a carga negativa após soltar o H⁺, por isso o ácido carboxílico é ácido."},
+      {t:"básico (recebe H⁺).", ok:false,
+       porque:"Quem é base orgânica típica é a amina (par de elétrons no N). A carboxila doa H⁺, não recebe."},
+      {t:"apolar e inerte.", ok:false,
+       porque:"A carboxila é polar e reativa; faz ligação de hidrogênio e reage em esterificação."},
+      {t:"oxidante forte.", ok:false,
+       porque:"A acidez da carboxila não a torna um oxidante; são propriedades diferentes."},
+      {t:"aromático.", ok:false,
+       porque:"Aromaticidade depende de anel benzênico, não da carboxila."}
+    ]
+  },
+  {
+    tema: "Nomenclatura",
+    enunciado: "Qual fórmula corresponde ao <strong>pent-1-eno</strong>?",
+    conceito: "Nome IUPAC = prefixo (nº de C) + infixo (ligação) + sufixo (função). Pent=5C; 1-en=dupla no C1; o=hidrocarboneto. 🧠 Bizu: an=só simples, en=dupla (<b>e</b>), in=tripla (<b>i</b>); o número diz onde começa a insaturação.",
+    licao: "nomenclatura",
+    alternativas: [
+      {t:"H₂C=CH–CH₂–CH₂–CH₃", ok:true,
+       porque:"Cinco carbonos, uma dupla começando no C1 — exatamente pent-1-eno."},
+      {t:"H₃C–CH=CH–CH₂–CH₃", ok:false,
+       porque:"É o pent-2-eno: a dupla começa no C2. Numera-se pelo lado que dá o menor número à dupla."},
+      {t:"H₃C–CH₂–CH₂–CH₂–CH₃", ok:false,
+       porque:"É o pentano — saturado (sufixo -an-), sem dupla."},
+      {t:"H₂C=CH–CH₃", ok:false,
+       porque:"É o propeno: só 3 carbonos, não 5."},
+      {t:"HC≡C–CH₂–CH₂–CH₃", ok:false,
+       porque:"É o pent-1-ino: tem tripla (-in-), não dupla (-en-)."}
+    ]
+  },
+  {
+    tema: "Hidrocarbonetos",
+    enunciado: "Um hidrocarboneto de cadeia aberta que apresenta uma única ligação tripla entre carbonos pertence à família dos:",
+    conceito: "Alcano=só simples (CₙH₂ₙ₊₂); alceno=1 dupla (CₙH₂ₙ); alcino=1 tripla (CₙH₂ₙ₋₂); alcadieno=2 duplas. 🧠 Bizu: alc<b>IN</b>o tem a tr<b>I</b>pla; alc<b>EN</b>o tem a dupla.",
+    licao: "nomenclatura",
+    alternativas: [
+      {t:"alcinos", ok:true,
+       porque:"Uma tripla ligação entre carbonos, cadeia aberta, é a definição de alcino (ex.: etino/acetileno)."},
+      {t:"alcanos", ok:false,
+       porque:"Alcano só tem ligações simples (saturado)."},
+      {t:"alcenos", ok:false,
+       porque:"Alceno tem uma ligação dupla, não tripla."},
+      {t:"cicloalcanos", ok:false,
+       porque:"Cicloalcano é cadeia fechada só com ligações simples; a tripla é insaturação em cadeia aberta."},
+      {t:"aromáticos", ok:false,
+       porque:"Aromático tem anel benzênico com duplas alternadas, não uma tripla isolada."}
+    ]
+  },
+  {
+    tema: "Hidrocarbonetos aromáticos",
+    enunciado: "O benzeno (C₆H₆), estudado por Gabriel, é o representante dos compostos aromáticos. Sua estrutura é:",
+    figura: SVG_BENZENO,
+    conceito: "Aromático = anel de 6 carbonos com 3 duplas <b>alternadas</b> (ressonância, representada por um círculo). É fechada, insaturada e aromática. 🧠 Bizu: benzeno = hexágono com um 'anel' dentro; as duplas 'passeiam' pelo ciclo (ressonância).",
+    licao: "aromaticos",
+    alternativas: [
+      {t:"um anel de 6 carbonos com 3 ligações duplas alternadas.", ok:true,
+       porque:"É a estrutura do benzeno: ciclo de seis carbonos com duplas conjugadas (aromaticidade)."},
+      {t:"uma cadeia aberta de 6 carbonos totalmente saturada.", ok:false,
+       porque:"O benzeno é cíclico e insaturado, não uma cadeia aberta saturada (isso seria o hexano)."},
+      {t:"um anel de 5 carbonos com uma dupla.", ok:false,
+       porque:"Benzeno tem 6 carbonos e 3 duplas, não 5 carbonos e 1 dupla (isso seria o ciclopenteno)."},
+      {t:"um anel de 6 carbonos só com ligações simples.", ok:false,
+       porque:"Anel de 6 só com simples é o cicloexano (alicíclico), não o benzeno aromático."},
+      {t:"duas cadeias ligadas por uma tripla.", ok:false,
+       porque:"Não há tripla no benzeno; a aromaticidade vem das duplas alternadas no anel."}
+    ]
+  },
+  {
+    tema: "Isomeria (ENEM)",
+    enunciado: "(ENEM 2018 PPL) Moléculas com a mesma fórmula molecular e a mesma ligação entre os átomos, que diferem apenas pela posição espacial e por desviarem a luz polarizada em sentidos opostos, apresentam isomeria:",
+    figura: SVG_ISOMERIA,
+    conceito: "Isomeria <b>óptica</b>: ocorre quando há carbono quiral (4 ligantes diferentes); os isômeros desviam a luz polarizada em sentidos opostos. Isomeria <b>geométrica</b> (cis-trans): depende de dupla ligação sem giro. 🧠 Bizu: óptica = carbono com 4 ligantes DIFERENTES (como a mão esquerda e a direita).",
+    licao: "isomeria",
+    alternativas: [
+      {t:"óptica", ok:true,
+       porque:"Gabarito ENEM 2018 PPL (A). Desvio da luz polarizada em sentidos opostos é a marca da isomeria óptica (carbono quiral)."},
+      {t:"geométrica (cis-trans)", ok:false,
+       porque:"A geométrica distingue cis/trans numa dupla, mas não é definida pelo desvio da luz polarizada."},
+      {t:"de função", ok:false,
+       porque:"Isomeria de função é plana (mesma fórmula, funções diferentes), não espacial."},
+      {t:"de cadeia", ok:false,
+       porque:"De cadeia é plana (cadeia normal × ramificada), não envolve luz polarizada."},
+      {t:"de posição", ok:false,
+       porque:"De posição é plana (muda o lugar do grupo/insaturação), não é espacial."}
+    ]
+  },
+  {
+    tema: "Isomeria",
+    enunciado: "O éter dimetílico (H₃C–O–CH₃) e o etanol (H₃C–CH₂–OH) têm a mesma fórmula molecular C₂H₆O, mas funções diferentes. Eles são isômeros:",
+    conceito: "Mesma fórmula molecular + funções diferentes = isomeria plana <b>de função</b>. 🧠 Bizu: mesma 'receita' de átomos (C₂H₆O), 'pratos' diferentes (éter vs álcool) = isomeria de função.",
+    licao: "isomeria",
+    alternativas: [
+      {t:"de função", ok:true,
+       porque:"Mesma fórmula molecular, funções orgânicas diferentes (éter × álcool) — isomeria plana de função."},
+      {t:"de cadeia", ok:false,
+       porque:"De cadeia exige mesma função com cadeias diferentes; aqui as funções é que mudam."},
+      {t:"de posição", ok:false,
+       porque:"De posição mantém a função e muda o lugar de um grupo; aqui a função muda."},
+      {t:"geométrica", ok:false,
+       porque:"Geométrica é espacial (cis-trans) e exige dupla ligação, que não há aqui."},
+      {t:"óptica", ok:false,
+       porque:"Óptica exige carbono quiral; não é o caso destas moléculas."}
+    ]
+  },
+  {
+    tema: "Combustão (GNV)",
+    enunciado: "O principal componente do GNV (gás natural veicular) é o metano. A equação balanceada da combustão COMPLETA do metano é:",
+    figura: SVG_COMBUSTAO,
+    conceito: "Combustão completa de hidrocarboneto: + O₂ → CO₂ + H₂O. Balanceie na ordem C, H, O. Para o metano: CH₄ + 2 O₂ → CO₂ + 2 H₂O. 🧠 Bizu: 1 C vira 1 CO₂; 4 H viram 2 H₂O; conte os O do lado direito (2+2=4) e ponha 2 O₂.",
+    licao: "combustao",
+    alternativas: [
+      {t:"CH₄ + 2 O₂ → CO₂ + 2 H₂O", ok:true,
+       porque:"Balanceado: 1 C (1 CO₂), 4 H (2 H₂O) e 4 O no total (2 O₂). É a combustão completa do metano."},
+      {t:"CH₄ + O₂ → CO₂ + H₂O", ok:false,
+       porque:"Não está balanceada: faltam H e O. Precisa de 2 O₂ e 2 H₂O."},
+      {t:"CH₄ + 2 O₂ → CO + 2 H₂O", ok:false,
+       porque:"Produz CO: isso é combustão INCOMPLETA (falta de O₂), não a completa."},
+      {t:"2 CH₄ + O₂ → 2 CO₂ + H₂O", ok:false,
+       porque:"Desbalanceada em O e H; e não reflete a proporção 1:2 do metano com o O₂."},
+      {t:"CH₄ → CO₂ + 2 H₂O", ok:false,
+       porque:"Sem o O₂ reagente não há combustão nenhuma; falta o comburente."}
+    ]
+  },
+  {
+    tema: "Combustão (ENEM)",
+    enunciado: "(ENEM 2024) Num motor, quando a entrada de ar (O₂) é insuficiente, a combustão do combustível fica INCOMPLETA. Em relação à combustão completa, espera-se:",
+    figura: SVG_COMBUSTAO,
+    conceito: "Pouco O₂ → combustão incompleta → forma <b>CO</b> (monóxido, tóxico) e/ou <b>C</b> (fuligem) no lugar de parte do CO₂, liberando menos energia. 🧠 Bizu: falta de ar = fumaça preta e gás venenoso (CO); sobra de ar = tudo vira CO₂ + água.",
+    licao: "combustao",
+    alternativas: [
+      {t:"maior liberação de CO e de fuligem, e menos CO₂.", ok:true,
+       porque:"Gabarito ENEM 2024 (C, ideia). Sem O₂ suficiente, parte do carbono vira CO e fuligem em vez de CO₂."},
+      {t:"maior produção de CO₂ e de energia.", ok:false,
+       porque:"Isso é a combustão COMPLETA. Com pouco O₂ a energia liberada é MENOR."},
+      {t:"formação exclusiva de água, sem gases de carbono.", ok:false,
+       porque:"O carbono do combustível tem que ir para algum produto (CO₂, CO ou C); não some."},
+      {t:"nenhuma diferença em relação à completa.", ok:false,
+       porque:"Há diferença grande: produtos (CO/C) e energia liberada mudam com a falta de O₂."},
+      {t:"liberação de O₂ puro como produto.", ok:false,
+       porque:"O₂ é reagente (comburente), não produto da combustão."}
+    ]
+  },
+  {
+    tema: "Combustão (ENEM)",
+    enunciado: "(ENEM) Entre os combustíveis fósseis, o gás natural (metano, CH₄) é apontado como o 'mais limpo' por liberar, por mol de CO₂ formado, comparativamente:",
+    conceito: "O metano tem a maior razão H/C de todos os hidrocarbonetos (4 H para 1 C). Por isso, para a mesma energia, forma <b>menos CO₂</b> que carvão e petróleo. 🧠 Bizu: mais hidrogênio por carbono = mais energia vinda da água e menos CO₂ por queima.",
+    licao: "combustao",
+    alternativas: [
+      {t:"mais energia e menos CO₂ do que carvão e óleo diesel.", ok:true,
+       porque:"A alta proporção H/C do metano faz boa parte da energia vir da formação de água, gerando menos CO₂ por energia que carvão/petróleo."},
+      {t:"mais CO₂ do que o carvão, por ser gasoso.", ok:false,
+       porque:"O estado físico não define o CO₂ emitido; o metano emite MENOS CO₂ por energia que o carvão."},
+      {t:"a mesma emissão de CO₂ de qualquer combustível.", ok:false,
+       porque:"A emissão por energia varia com a razão H/C; metano emite menos que carvão e diesel."},
+      {t:"nenhuma emissão de CO₂.", ok:false,
+       porque:"Toda combustão de hidrocarboneto gera CO₂; o metano só gera comparativamente menos."},
+      {t:"emissão só de fuligem, sem gases.", ok:false,
+       porque:"Na combustão completa o metano gera CO₂ e água gasosa, não fuligem."}
+    ]
+  },
+  {
+    tema: "Reações orgânicas",
+    enunciado: "A hidrogenação de um óleo vegetal (líquido) para formar gordura sólida, em que H entra numa ligação dupla C=C, é um exemplo de reação de:",
+    conceito: "Reação de <b>adição</b>: a dupla/tripla se abre para receber novos átomos. Típica de alcenos e alcinos. Outras: substituição (troca átomo), eliminação (forma dupla), oxidação (ganha O / perde H). 🧠 Bizu: adição = a dupla 'abre a porta' e entra gente nova.",
+    licao: "reacoes",
+    alternativas: [
+      {t:"adição", ok:true,
+       porque:"A ligação dupla se abre e os hidrogênios se adicionam aos carbonos — reação de adição (hidrogenação)."},
+      {t:"substituição", ok:false,
+       porque:"Na substituição um átomo troca de lugar com outro (ex.: halogenação de alcano); não abre dupla."},
+      {t:"eliminação", ok:false,
+       porque:"Eliminação faz o oposto: remove átomos e FORMA uma dupla (ex.: desidratação de álcool)."},
+      {t:"oxidação", ok:false,
+       porque:"Oxidação envolve ganho de oxigênio ou perda de hidrogênio, não a adição de H numa dupla."},
+      {t:"esterificação", ok:false,
+       porque:"Esterificação é ácido + álcool → éster + água; não é a abertura de uma dupla C=C."}
+    ]
+  },
+  {
+    tema: "Reações orgânicas",
+    enunciado: "A reação entre um ácido carboxílico e um álcool, produzindo um composto de cheiro agradável (usado em essências artificiais) mais água, chama-se:",
+    conceito: "Ácido carboxílico + álcool → <b>éster</b> + água. Isso é <b>esterificação</b>; os ésteres dão o aroma de frutas (etanoato de butila = maçã). 🧠 Bizu: ácido + álcool = éster + água (igual uma 'neutralização orgânica' que cheira bem).",
+    licao: "reacoes",
+    alternativas: [
+      {t:"esterificação", ok:true,
+       porque:"Ácido carboxílico + álcool formam éster e água — é a reação de esterificação, responsável por aromas artificiais."},
+      {t:"saponificação", ok:false,
+       porque:"Saponificação é o inverso com base: éster (gordura) + NaOH → sabão + glicerol."},
+      {t:"combustão", ok:false,
+       porque:"Combustão é reação com O₂ gerando CO₂ e água, não um éster aromático."},
+      {t:"halogenação", ok:false,
+       porque:"Halogenação adiciona/substitui halogênio (Cl, Br), não forma éster."},
+      {t:"hidrogenação", ok:false,
+       porque:"Hidrogenação adiciona H₂ a uma insaturação; não envolve ácido + álcool."}
+    ]
+  },
+  {
+    tema: "Propriedades e interações",
+    enunciado: "Por que o etanol (álcool) tem ponto de ebulição bem maior que o do éter de mesma massa molecular?",
+    conceito: "Álcool, ácido e amina têm H ligado a O ou N, então fazem <b>ligação de hidrogênio</b> (a interação mais forte). Éter, cetona e aldeído fazem só dipolo-dipolo; hidrocarbonetos, só dispersão de London. 🧠 Bizu: tem O–H ou N–H → ligação de hidrogênio → ferve mais alto.",
+    licao: "propriedades",
+    alternativas: [
+      {t:"o álcool faz ligação de hidrogênio (O–H), interação mais forte que a do éter.", ok:true,
+       porque:"O grupo O–H do álcool permite ligação de hidrogênio; o éter só faz dipolo-dipolo, mais fraca — por isso ferve antes."},
+      {t:"o éter é mais pesado que o álcool.", ok:false,
+       porque:"A questão fixa mesma massa molecular; a diferença é o tipo de interação, não a massa."},
+      {t:"o álcool é apolar e o éter é polar.", ok:false,
+       porque:"É o contrário em intensidade de interação: o álcool faz ligação de hidrogênio justamente por causa do O–H polar."},
+      {t:"o éter sofre combustão e o álcool não.", ok:false,
+       porque:"Ambos são combustíveis; isso não explica o ponto de ebulição."},
+      {t:"o álcool é um gás nobre.", ok:false,
+       porque:"Álcool não é gás nobre; é um composto orgânico com grupo –OH."}
+    ]
+  }
+];
+
+/* ============================================================
+   AULAS — uma por assunto. Blocos: h, p, formula(+leg), figura, destaque, lista.
+   ============================================================ */
+const LICOES = {
+
+  "historia": {
+    titulo: "História: do vitalismo aos postulados",
+    resumo: "A química orgânica começou como 'química dos seres vivos', mas virou 'química do carbono' depois de Wöhler. Kekulé e Couper deram a base estrutural.",
+    blocos: [
+      {t:"h", v:"Vitalismo (até 1828)"},
+      {t:"p", v:"Berzelius defendia a <b>força vital</b>: só organismos vivos produziriam compostos orgânicos."},
+      {t:"h", v:"Wöhler derruba o vitalismo (1828)"},
+      {t:"p", v:"Wöhler aqueceu cianato de amônio (inorgânico) e obteve <b>ureia</b> (orgânica), em laboratório. Orgânico deixou de significar 'de origem viva'."},
+      {t:"formula", v:"cianato de amônio  →(calor)→  ureia", leg:"o experimento que fundou a química orgânica moderna"},
+      {t:"h", v:"Postulados de Kekulé e Couper (1858)"},
+      {t:"lista", v:[
+        "O carbono é <b>tetravalente</b> (faz 4 ligações).",
+        "As quatro valências são <b>iguais</b> entre si.",
+        "O carbono forma <b>cadeias</b>, ligando-se a outros carbonos."
+      ]},
+      {t:"destaque", v:"Hoje: orgânica = química do carbono. Exceções inorgânicas com carbono: CO, CO₂, H₂CO₃, carbonatos e grafite."}
+    ],
+    erros: [
+      "Dizer que a ureia não tem carbono — ela é CO(NH₂)₂.",
+      "Atribuir a tetravalência a Wöhler: foi Kekulé/Couper, 30 anos depois."
+    ]
+  },
+
+  "ligacoes": {
+    titulo: "Ligações, hibridização e fórmulas",
+    resumo: "O carbono sempre faz 4 ligações. Contar as 'nuvens' ao redor dá a hibridização; e há três jeitos de desenhar a molécula.",
+    blocos: [
+      {t:"h", v:"Hibridização pela contagem de nuvens"},
+      {t:"lista", v:[
+        "<b>sp³</b> — 4 ligações simples (4 nuvens, tetraédrico).",
+        "<b>sp²</b> — 1 dupla + 2 simples (3 nuvens, trigonal plano).",
+        "<b>sp</b> — 1 tripla + 1 simples, ou 2 duplas (2 nuvens, linear)."
+      ]},
+      {t:"destaque", v:"Sempre 4 traços ao redor do carbono (regra do octeto). Conte as regiões de elétrons: 4→sp³, 3→sp², 2→sp."},
+      {t:"h", v:"Três fórmulas da mesma molécula"},
+      {t:"lista", v:[
+        "<b>Estrutural plana</b> — mostra todos os átomos e traços.",
+        "<b>Condensada</b> — agrupa os H por índice (ex.: butano = CH₃CH₂CH₂CH₃).",
+        "<b>Bastão (linha)</b> — só o esqueleto em ziguezague; cada ponta/dobra = carbono, H implícito."
+      ]}
+    ],
+    erros: [
+      "Contar hidrogênios para achar a hibridização — conte as nuvens (ligações ao redor do C).",
+      "Na fórmula em bastão, achar que o vértice é um H: é um carbono."
+    ]
+  },
+
+  "carbonos": {
+    titulo: "Classificação dos carbonos",
+    resumo: "Conte quantos OUTROS carbonos cada carbono toca. H e heteroátomos não entram na conta.",
+    blocos: [
+      {t:"h", v:"A regra"},
+      {t:"lista", v:[
+        "<b>Primário</b> — 1 vizinho carbono.",
+        "<b>Secundário</b> — 2 vizinhos carbono.",
+        "<b>Terciário</b> — 3 vizinhos carbono.",
+        "<b>Quaternário</b> — 4 vizinhos carbono."
+      ]},
+      {t:"figura", v:SVG_CADEIAS},
+      {t:"destaque", v:"Ligação múltipla NÃO muda a classe: um carbono de dupla ligado a 2 carbonos ainda é secundário. Confira somando as classes = total de C."}
+    ],
+    erros: [
+      "Contar H como se classificasse (um CH₃ é primário, não 'terciário por ter 3 H').",
+      "Esquecer de contar o carbono da ramificação como vizinho."
+    ]
+  },
+
+  "cadeias": {
+    titulo: "Classificação das cadeias carbônicas",
+    resumo: "Toda cadeia responde a 4 perguntas independentes. A pegadinha mora sempre na 4ª (heteroátomo).",
+    blocos: [
+      {t:"figura", v:SVG_CADEIAS},
+      {t:"h", v:"Os 4 critérios"},
+      {t:"lista", v:[
+        "<b>Aberta × fechada</b> — fecha em anel?",
+        "<b>Normal × ramificada</b> — tem carbono terciário/quaternário (3+ pontas)?",
+        "<b>Saturada × insaturada</b> — tem dupla ou tripla?",
+        "<b>Homogênea × heterogênea</b> — tem heteroátomo ENTRE carbonos?"
+      ]},
+      {t:"destaque", v:"Heterogênea só quando O/N/S está ENTRE dois carbonos (éter). Na ponta (álcool, aldeído, ácido) a cadeia é homogênea."},
+      {t:"h", v:"Fechadas: alicíclicas × aromáticas"},
+      {t:"p", v:"Anel com duplas alternadas (benzeno) = aromática. Anel sem isso (ciclopentano) = alicíclica."}
+    ],
+    erros: [
+      "Ver oxigênio e marcar 'heterogênea' sem checar se ele está entre carbonos.",
+      "Confundir insaturação (dupla/tripla) com ramificação — são critérios diferentes."
+    ]
+  },
+
+  "funcoes": {
+    titulo: "Funções orgânicas",
+    resumo: "O grupo funcional é o 'crachá' da molécula. A posição do oxigênio decide quase tudo.",
+    blocos: [
+      {t:"figura", v:SVG_FUNCOES},
+      {t:"h", v:"Oxigenadas"},
+      {t:"lista", v:[
+        "<b>Álcool</b> R–OH (OH em C saturado) · <b>Fenol</b> Ar–OH (OH no anel) · <b>Enol</b> OH em C de dupla.",
+        "<b>Aldeído</b> R–CHO (C=O na ponta) · <b>Cetona</b> R–CO–R' (C=O no meio).",
+        "<b>Ácido carboxílico</b> R–COOH · <b>Éster</b> R–COO–R' · <b>Éter</b> R–O–R'."
+      ]},
+      {t:"h", v:"Nitrogenadas"},
+      {t:"lista", v:[
+        "<b>Amina</b> — N ligado a carbonos (derivado da amônia); é base de Lewis.",
+        "<b>Amida</b> — carbonila ligada a N (ex.: ureia; a ligação peptídica das proteínas)."
+      ]},
+      {t:"destaque", v:"Carbonila (C=O): ponta+H = aldeído; meio = cetona; +OH = ácido; +O–C = éster; +N = amida."}
+    ],
+    erros: [
+      "Confundir éter (R–O–R') com éster (R–COO–R', tem carbonila).",
+      "Chamar lactona de éter — lactona é éster cíclico.",
+      "Trocar aldeído (C=O na ponta) por cetona (C=O no meio)."
+    ]
+  },
+
+  "nomenclatura": {
+    titulo: "Nomenclatura IUPAC",
+    resumo: "O nome é montado como peça de Lego: prefixo + infixo + sufixo, mais a posição das insaturações e ramos.",
+    blocos: [
+      {t:"h", v:"As três partes"},
+      {t:"lista", v:[
+        "<b>Prefixo</b> = nº de C: met(1), et(2), prop(3), but(4), pent(5), hex(6)...",
+        "<b>Infixo</b> = ligação: <b>an</b> (só simples), <b>en</b> (dupla), <b>in</b> (tripla).",
+        "<b>Sufixo</b> = função: o (hidrocarboneto), ol (álcool), al (aldeído), ona (cetona), oico (ácido)."
+      ]},
+      {t:"formula", v:"pent-1-eno = 5 C + dupla no C1\n4-metilpentan-1-ol = pentano com OH no C1 e metila no C4", leg:"numere pelo lado que dá o MENOR número à função/insaturação"},
+      {t:"destaque", v:"Ramificação termina em -il (metil, etil). A função principal tem prioridade e recebe o menor número."}
+    ],
+    erros: [
+      "Trocar -en- (dupla) por -in- (tripla).",
+      "Numerar pelo lado errado e dar número maior do que o necessário à insaturação."
+    ]
+  },
+
+  "aromaticos": {
+    titulo: "Hidrocarbonetos aromáticos (benzeno)",
+    resumo: "Aromático é o anel benzênico: seis carbonos com duplas alternadas que 'passeiam' pelo ciclo (ressonância).",
+    blocos: [
+      {t:"figura", v:SVG_BENZENO},
+      {t:"p", v:"O <b>benzeno</b> (C₆H₆) é o representante. O anel pode ser desenhado com três duplas alternadas ou com um <b>círculo</b> dentro (que simboliza a ressonância)."},
+      {t:"destaque", v:"Aromático = fechado + insaturado + anel benzênico. Sem o anel benzênico (ex.: cicloexano), o anel é alicíclico, não aromático."},
+      {t:"h", v:"Onde aparece"},
+      {t:"p", v:"Benzeno, tolueno e xileno vêm do petróleo e são solventes e matéria-prima. O fenol (Ar–OH) deriva do anel aromático e é usado em desinfetantes."}
+    ],
+    erros: [
+      "Chamar o benzeno de saturado — ele tem três duplas no anel.",
+      "Confundir benzeno (aromático) com cicloexano (alicíclico, só simples)."
+    ]
+  },
+
+  "isomeria": {
+    titulo: "Isomeria: mesma fórmula, compostos diferentes",
+    resumo: "Com os mesmos átomos dá para montar moléculas diferentes — como AMOR, RAMO, ROMA. Há isomeria plana e espacial.",
+    blocos: [
+      {t:"h", v:"Plana (constitucional)"},
+      {t:"lista", v:[
+        "<b>De função</b> — mesma fórmula, funções diferentes (éter × álcool).",
+        "<b>De cadeia</b> — mesma função, cadeia normal × ramificada.",
+        "<b>De posição</b> — muda o lugar do grupo ou da insaturação.",
+        "<b>Tautomeria</b> — equilíbrio dinâmico (ceto-enólica)."
+      ]},
+      {t:"h", v:"Espacial (estereoisomeria)"},
+      {t:"figura", v:SVG_ISOMERIA},
+      {t:"lista", v:[
+        "<b>Geométrica (cis-trans)</b> — na dupla ligação (sem giro), com dois grupos diferentes em cada carbono.",
+        "<b>Óptica</b> — carbono quiral (4 ligantes diferentes); desvia a luz polarizada."
+      ]},
+      {t:"destaque", v:"Óptica precisa de carbono quiral (4 ligantes diferentes). Geométrica precisa de dupla ligação sem giro."}
+    ],
+    erros: [
+      "Achar que cis-trans serve para qualquer molécula — só com dupla ligação e grupos diferentes.",
+      "Confundir isomeria de função (plana) com geométrica (espacial)."
+    ]
+  },
+
+  "combustao": {
+    titulo: "Combustão e combustíveis (GNV)",
+    resumo: "Combustível + O₂ libera energia. Com O₂ de sobra, tudo vira CO₂ + água (completa). Com O₂ de menos, sobra CO e fuligem (incompleta).",
+    blocos: [
+      {t:"figura", v:SVG_COMBUSTAO},
+      {t:"h", v:"Completa × incompleta"},
+      {t:"lista", v:[
+        "<b>Completa</b> (muito O₂): hidrocarboneto + O₂ → CO₂ + H₂O + muita energia.",
+        "<b>Incompleta</b> (pouco O₂): forma CO (tóxico) ou C (fuligem) e libera menos energia."
+      ]},
+      {t:"h", v:"Como balancear"},
+      {t:"formula", v:"CH₄ + 2 O₂ → CO₂ + 2 H₂O", leg:"ordem: acerte C, depois H, depois O"},
+      {t:"h", v:"Por que o GNV é o 'mais limpo'"},
+      {t:"p", v:"O metano tem a maior razão H/C (4 H por 1 C). Boa parte da energia vem da formação de água, então ele emite <b>menos CO₂ por energia</b> que carvão e diesel."},
+      {t:"destaque", v:"GNV = metano (CH₄). Combustão completa: CO₂ + água. Falta de ar: CO (veneno) e fuligem."}
+    ],
+    erros: [
+      "Esquecer de balancear o O₂ (metano precisa de 2 O₂).",
+      "Achar que combustão incompleta libera mais energia — é menos."
+    ]
+  },
+
+  "reacoes": {
+    titulo: "Reações orgânicas principais",
+    resumo: "Quatro tipos resolvem a maioria das questões: substituição, adição, eliminação e oxidação.",
+    blocos: [
+      {t:"lista", v:[
+        "<b>Substituição</b> — um átomo entra no lugar de outro (halogenação de alcano).",
+        "<b>Adição</b> — a dupla/tripla abre e recebe átomos (hidrogenação de óleo → gordura).",
+        "<b>Eliminação</b> — remove átomos e forma uma dupla (desidratação de álcool).",
+        "<b>Oxidação</b> — ganha O ou perde H (álcool → aldeído → ácido)."
+      ]},
+      {t:"h", v:"Esterificação"},
+      {t:"formula", v:"ácido carboxílico + álcool  ⇌  éster + água", leg:"os ésteres dão aroma de frutas (essências artificiais)"},
+      {t:"destaque", v:"Adição abre a dupla; eliminação forma a dupla. São reações opostas."}
+    ],
+    erros: [
+      "Trocar adição (abre dupla) por eliminação (forma dupla).",
+      "Achar que esterificação é combustão — são reações diferentes."
+    ]
+  },
+
+  "propriedades": {
+    titulo: "Propriedades físicas e interações",
+    resumo: "O ponto de ebulição depende da força de atração entre as moléculas. Quanto mais forte a interação, mais alto o ponto de ebulição.",
+    blocos: [
+      {t:"h", v:"Da mais fraca para a mais forte"},
+      {t:"lista", v:[
+        "<b>Dispersão de London</b> — apolares (hidrocarbonetos). Mais fraca.",
+        "<b>Dipolo-dipolo</b> — polares sem O–H/N–H (éter, cetona, aldeído).",
+        "<b>Ligação de hidrogênio</b> — tem H ligado a O ou N (álcool, ácido, amina). Mais forte."
+      ]},
+      {t:"destaque", v:"Tem O–H ou N–H → faz ligação de hidrogênio → ponto de ebulição mais alto. Por isso o etanol ferve bem acima do éter de mesma massa."}
+    ],
+    erros: [
+      "Comparar pontos de ebulição só pela massa, ignorando a interação intermolecular.",
+      "Achar que éter faz ligação de hidrogênio — o O do éter não tem H ligado a ele."
+    ]
+  }
+
+};
+
+const LICAO_POR_QUESTAO = QUESTIONS.map(q => q.licao);
+QUESTIONS.forEach((q, i) => { q.licao = q.licao || LICAO_POR_QUESTAO[i] || "historia"; });
+
+
+const stage   = document.getElementById('stage');
+const fill    = document.getElementById('fill');
+const count   = document.getElementById('count');
+const timerEl = document.getElementById('timer');
+const logEl   = document.getElementById('log');
+const LETTERS = ['a','b','c','d','e'];
+
+const LIMITE_SEG = 50 * 60;      // 50 minutos de prova
+const K_LOG    = 'simulado_organica_log_v3';     // historico de eventos
+const K_SESSAO = 'simulado_organica_sessao_v3';  // marcador de tentativa em andamento
+
+let QUIZ = [];        // versao com alternativas embaralhadas (a que aparece na tela)
+let idx = 0;
+let answers = [];
+let estado = 'intro'; // intro | quiz | done
+let fimEm = 0, inicioEm = 0, tickId = null;
+let pendente = null;  // alternativa selecionada aguardando confirmacao (-1 = pular)
+let tentativa = 0;
+
+/* ---------------- armazenamento seguro ---------------- */
+const mem = {};
+function lsGet(k, def){
+  try { const v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); }
+  catch(e){ return k in mem ? mem[k] : def; }
+}
+function lsSet(k, v){
+  try { localStorage.setItem(k, JSON.stringify(v)); }
+  catch(e){ mem[k] = v; }
+}
+function lsDel(k){
+  try { localStorage.removeItem(k); } catch(e){ delete mem[k]; }
+}
+
+/* ---------------- registro de tentativas ---------------- */
+function logGet(){ const l = lsGet(K_LOG, []); return Array.isArray(l) ? l : []; }
+function logAdd(tipo, nota, extra){
+  const l = logGet();
+  l.push(Object.assign({t: Date.now(), tipo, nota: nota || '', tentativa}, extra || {}));
+  while (l.length > 60) l.shift();
+  lsSet(K_LOG, l);
+  renderLog();
+}
+
+function horaCurta(ts){
+  const d = new Date(ts);
+  return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+}
+function quando(ts){
+  const diff = Math.round((Date.now() - ts) / 60000);
+  if (diff < 1) return 'agora';
+  if (diff < 60) return 'há ' + diff + ' min';
+  const d = Math.round(diff / 60);
+  if (d < 24) return 'há ' + d + ' h';
+  return 'há ' + Math.round(d / 24) + ' d';
+}
+
+function resumoLog(){
+  const l = logGet();
+  const inicios   = l.filter(e => e.tipo === 'iniciou').length;
+  const reinicios = l.filter(e => e.tipo === 'reiniciou').length;
+  return {
+    inicios,
+    tentativas:  inicios + reinicios,          // toda vez que a prova recomeça, conta
+    reinicios,
+    interrupcoes:l.filter(e => e.tipo === 'interrompeu').length,
+    conclusoes:  l.filter(e => e.tipo === 'concluiu' || e.tipo === 'tempo').length,
+    ultimo:      l.length ? l[l.length - 1].t : 0
+  };
+}
+
+const ROTULO = {
+  iniciou:    '▶ Iniciou',
+  reiniciou:  '↻ Reiniciou',
+  interrompeu:'⏸ Saiu',
+  concluiu:   '✓ Concluiu',
+  tempo:      '⏱ Tempo esgotado'
+};
+
+function renderLog(){
+  const r = resumoLog();
+  const badges = document.getElementById('logBadges');
+  const note   = document.getElementById('logNote');
+  const list   = document.getElementById('logList');
+  const foot   = document.getElementById('logFoot');
+  if (!badges) return;
+
+  const b = [];
+  b.push(`<span class="badge ${r.tentativas?'':'zero'}">Tentativas: ${r.tentativas}</span>`);
+  b.push(`<span class="badge ${r.reinicios?'warn':'zero'}">Reinícios: ${r.reinicios}</span>`);
+  b.push(`<span class="badge ${r.interrupcoes?'bad':'zero'}">Saídas no meio: ${r.interrupcoes}</span>`);
+  b.push(`<span class="badge ${r.conclusoes?'good':'zero'}">Concluídas: ${r.conclusoes}</span>`);
+  if (r.ultimo) b.push(`<span class="badge zero">última: ${quando(r.ultimo)}</span>`);
+  badges.innerHTML = b.join('');
+
+  const total = r.reinicios + r.interrupcoes;
+  if (total > 0){
+    note.hidden = false;
+    note.innerHTML = `Este simulado já foi <b>reiniciado ${r.reinicios}×</b> e <b>interrompido ${r.interrupcoes}×</b> ` +
+      `(sair ou recarregar a página no meio conta como interrupção). O registro fica salvo neste navegador.`;
+  } else {
+    note.hidden = true;
+  }
+
+  const l = logGet().slice().reverse();
+  list.innerHTML = l.map(e => `
+    <li>
+      <span class="log-time">${horaCurta(e.t)}</span>
+      <span class="log-tipo ${e.tipo}">${ROTULO[e.tipo] || e.tipo}</span>
+      <span class="log-nota">${e.nota || ''}</span>
+    </li>`).join('');
+  foot.hidden = !l.length;
+}
+
+/* ---------------- sessao em andamento ---------------- */
+function marcarSessao(){
+  lsSet(K_SESSAO, {
+    inicio: inicioEm, tentativa,
+    idx: idx + 1,
+    respondidas: answers.length,
+    total: QUESTIONS.length,
+    naTela: Date.now()
+  });
+}
+function limparSessao(){ lsDel(K_SESSAO); }
+
+// ao abrir a pagina: se havia tentativa em andamento, isso conta como interrupcao
+function registrarSaidaAnterior(){
+  const s = lsGet(K_SESSAO, null);
+  if (!s) return false;
+  tentativa = s.tentativa || 1;
+  logAdd('interrompeu',
+    `tentativa ${s.tentativa} parada na questão ${s.idx}/${s.total} (${s.respondidas} respondida(s))`,
+    {t: s.naTela || s.inicio});
+  limparSessao();
+  return true;
+}
+
+/* ---------------- embaralhamento equilibrado ---------------- */
+function shuffleArr(a){
+  const r = a.slice();
+  for (let i = r.length - 1; i > 0; i--){
+    const k = Math.floor(Math.random() * (i + 1));
+    [r[i], r[k]] = [r[k], r[i]];
+  }
+  return r;
+}
+
+function montarQuiz(){
+  const n = QUESTIONS.length;
+  const cota = Math.floor(n / 5);
+  const sobra = n % 5;
+  const letras = shuffleArr([0,1,2,3,4]).slice(0, sobra);
+  let pool = [];
+  for (let l = 0; l < 5; l++){
+    const qtd = cota + (letras.includes(l) ? 1 : 0);
+    for (let k = 0; k < qtd; k++) pool.push(l);
+  }
+  pool = shuffleArr(pool);
+
+  return QUESTIONS.map((q, qi) => {
+    const correta = q.alternativas.findIndex(a => a.ok);
+    const erradas = shuffleArr(q.alternativas.map((_, k) => k).filter(k => k !== correta));
+    const alvo = pool[qi];
+    const ordem = [];
+    let pe = 0;
+    for (let pos = 0; pos < q.alternativas.length; pos++){
+      ordem.push(pos === alvo ? correta : erradas[pe++]);
+    }
+    return {
+      tema: q.tema,
+      enunciado: q.enunciado,
+      figura: q.figura,                     // diagrama SVG (sobrevive ao sorteio)
+      estrutura: q.estrutura,
+      conceito: q.conceito,
+      licao: q.licao,                       // aula do assunto (sobrevive ao sorteio)
+      alternativas: ordem.map(k => q.alternativas[k])
+    };
+  });
+}
+
+/* ---------------- cronometro ---------------- */
+function fmt(seg){
+  seg = Math.max(0, Math.round(seg));
+  return String(Math.floor(seg / 60)).padStart(2,'0') + ':' + String(seg % 60).padStart(2,'0');
+}
+function restanteSeg(){ return (fimEm - Date.now()) / 1000; }
+
+function tick(){
+  if (estado !== 'quiz') return;
+  const seg = restanteSeg();
+  timerEl.textContent = fmt(seg);
+  timerEl.classList.toggle('warn',   seg <= 600 && seg > 300);
+  timerEl.classList.toggle('danger', seg <= 300);
+  if (seg <= 0) encerrarPorTempo();
+}
+function iniciarTimer(){
+  inicioEm = Date.now();
+  fimEm = inicioEm + LIMITE_SEG * 1000;
+  timerEl.classList.remove('hidden','warn','danger');
+  timerEl.textContent = fmt(LIMITE_SEG);
+  clearInterval(tickId);
+  tickId = setInterval(tick, 250);
+  tick();
+}
+function pararTimer(){ clearInterval(tickId); tickId = null; timerEl.classList.add('hidden'); }
+
+/* ---------------- telas ---------------- */
+function progress(){
+  const pct = (idx / QUESTIONS.length) * 100;
+  fill.style.width = pct + '%';
+  count.innerHTML = '<b>' + Math.min(idx + 1, QUESTIONS.length) + '</b> / ' + QUESTIONS.length;
+}
+
+function telaInicial(){
+  estado = 'intro';
+  pararTimer();
+  pendente = null;
+  fill.style.width = '0%';
+  count.innerHTML = '<b>' + QUESTIONS.length + '</b> questões';
+  renderLog();
+
+  const r = resumoLog();
+  const aviso = (r.reinicios + r.interrupcoes) > 0
+    ? `<p class="log-note" style="margin-top:16px">Atenção: este simulado já foi reiniciado <b>${r.reinicios}×</b> e interrompido <b>${r.interrupcoes}×</b>. Esse histórico aparece no topo durante toda a prova.</p>`
+    : '';
+
+  stage.innerHTML = `
+    <section class="card">
+      <span class="chip">Antes de começar</span>
+      <p class="q">Simulado de Química Orgânica — <strong>${QUESTIONS.length} questões</strong>, <strong>50 minutos</strong> de prova.</p>
+      <ul class="start-rules">
+        <li>O cronômetro começa em <b>Iniciar simulado</b> e não pausa.</li>
+        <li>Cada resposta pede <b>confirmação</b> antes de revelar o gabarito.</li>
+        <li>Se você sair ou recarregar no meio, isso é <b>registrado</b> no painel de tentativas lá em cima.</li>
+        <li>As alternativas são sorteadas a cada tentativa — a letra correta muda de lugar.</li>
+        <li>Ao chegar em 00:00, o simulado é encerrado e corrigido com o que você já respondeu.</li>
+      </ul>
+      ${aviso}
+      <div class="actions">
+        <span class="hint">Enter também inicia</span>
+        <button class="btn ghost" id="semTimer" type="button">Treinar sem tempo</button>
+        <button class="btn" id="iniciar" type="button">Iniciar simulado</button>
+      </div>
+    </section>`;
+  document.getElementById('iniciar').addEventListener('click', () => comecar(true));
+  document.getElementById('semTimer').addEventListener('click', () => comecar(false));
+}
+
+function comecar(comTempo, motivo){
+  QUIZ = montarQuiz();
+  idx = 0;
+  answers = [];
+  pendente = null;
+  estado = 'quiz';
+  tentativa = resumoLog().tentativas + 1;
+  if (comTempo) iniciarTimer(); else { inicioEm = Date.now(); pararTimer(); }
+
+  logAdd(motivo === 'reiniciou' ? 'reiniciou' : 'iniciou',
+         motivo === 'reiniciou'
+           ? `tentativa ${tentativa} — recomeçou do zero${comTempo ? ' com 50 min' : ' sem tempo'}`
+           : `tentativa ${tentativa} — ${comTempo ? '50 minutos' : 'sem tempo'}`);
+  marcarSessao();
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = QUIZ[idx];
+  progress();
+  pendente = null;
+
+  const opts = q.alternativas.map((a, i) => `
+      <button class="opt" data-i="${i}" type="button">
+        <span class="key">${LETTERS[i]}</span>
+        <span class="txt">${a.t}</span>
+      </button>`).join('');
+
+  stage.innerHTML = `
+    <section class="card">
+      <span class="chip">${q.tema}</span>
+      <p class="q">${q.enunciado}</p>
+      ${q.figura ? q.figura : ''}
+      ${q.estrutura ? `<div class="formula"><span class="lbl">estrutura</span>${q.estrutura}</div>` : ''}
+      <div class="opts" id="opts">${opts}</div>
+      <div id="confirmBox"></div>
+      <div id="fb"></div>
+      <div class="actions">
+        <span class="hint" id="hint">Escolha uma alternativa (teclas 1–5)</span>
+        <button class="btn ghost" id="restart" type="button">Reiniciar</button>
+        <button class="btn ghost" id="skip" type="button">Pular</button>
+        <button class="btn" id="next" type="button" disabled>Próxima</button>
+      </div>
+    </section>`;
+
+  document.getElementById('opts').addEventListener('click', e => {
+    const b = e.target.closest('.opt');
+    if (b && !b.classList.contains('locked')) selecionar(parseInt(b.dataset.i, 10));
+  });
+  document.getElementById('next').addEventListener('click', next);
+  document.getElementById('skip').addEventListener('click', pedirPular);
+  document.getElementById('restart').addEventListener('click', pedirReinicio);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ---- etapa 1: selecionar (nao revela nada) ---- */
+function selecionar(i){
+  const q = QUIZ[idx];
+  const fb = document.getElementById('fb');
+  if (estado !== 'quiz' || (fb && fb.dataset.done)) return;
+  if (i < 0 || i >= q.alternativas.length) return;
+
+  pendente = i;
+
+  document.querySelectorAll('.opt').forEach(el => {
+    el.classList.toggle('sel', parseInt(el.dataset.i, 10) === i);
+  });
+
+  const box = document.getElementById('confirmBox');
+  box.innerHTML = `
+    <div class="confirm">
+      <p class="confirm-q">
+        Confirmar esta resposta?
+        <span class="pick"><b>${LETTERS[i]})</b> ${q.alternativas[i].t}</span>
+      </p>
+      <div class="confirm-btns">
+        <button class="btn ghost" id="trocar" type="button">Trocar</button>
+        <button class="btn" id="confirmar" type="button">Confirmar resposta</button>
+      </div>
+    </div>`;
+  document.getElementById('confirmar').addEventListener('click', confirmar);
+  document.getElementById('trocar').addEventListener('click', limparSelecao);
+  document.getElementById('hint').textContent = 'Confirme para ver o gabarito (Enter confirma)';
+  document.getElementById('confirmar').focus({preventScroll:true});
+}
+
+function limparSelecao(){
+  pendente = null;
+  document.querySelectorAll('.opt').forEach(el => el.classList.remove('sel'));
+  const box = document.getElementById('confirmBox');
+  if (box) box.innerHTML = '';
+  const hint = document.getElementById('hint');
+  if (hint) hint.textContent = 'Escolha uma alternativa (teclas 1–5)';
+}
+
+function confirmar(){
+  if (pendente === null) return;
+  const escolha = pendente;
+  document.getElementById('confirmBox').innerHTML = '';
+  revelar(escolha);
+}
+
+/* ---- pular tambem passa por confirmacao ---- */
+function pedirPular(){
+  const fb = document.getElementById('fb');
+  if (estado !== 'quiz' || (fb && fb.dataset.done)) return;
+  pendente = -1;
+  document.querySelectorAll('.opt').forEach(el => el.classList.remove('sel'));
+  const box = document.getElementById('confirmBox');
+  box.innerHTML = `
+    <div class="confirm">
+      <p class="confirm-q">
+        Pular esta questão? Ela entra como <b>não respondida</b> no resultado.
+      </p>
+      <div class="confirm-btns">
+        <button class="btn ghost" id="trocar" type="button">Voltar</button>
+        <button class="btn danger-btn" id="confirmar" type="button">Pular mesmo assim</button>
+      </div>
+    </div>`;
+  document.getElementById('confirmar').addEventListener('click', confirmar);
+  document.getElementById('trocar').addEventListener('click', limparSelecao);
+  document.getElementById('confirmar').focus({preventScroll:true});
+}
+
+/* ---- reinicio com confirmacao e registro ---- */
+function pedirReinicio(){
+  if (estado !== 'quiz') return;
+  boxReinicio();
+}
+
+function boxReinicio(){
+  const box = document.getElementById('confirmBox');
+  const resp = answers.length;
+  box.innerHTML = `
+    <div class="confirm" style="border-color:var(--no-line);background:var(--no-soft)">
+      <p class="confirm-q">
+        Reiniciar o simulado? Você está na <b>questão ${idx + 1} de ${QUESTIONS.length}</b> com
+        <b>${resp} resposta(s)</b> registrada(s). Tudo é apagado e o reinício fica marcado no
+        painel de registro do topo.
+      </p>
+      <div class="confirm-btns">
+        <button class="btn ghost" id="trocar" type="button">Cancelar</button>
+        <button class="btn danger-btn" id="confirmar" type="button">Sim, reiniciar</button>
+      </div>
+    </div>`;
+  document.getElementById('confirmar').addEventListener('click', () => {
+    comecar(true, 'reiniciou');
+  });
+  document.getElementById('trocar').addEventListener('click', () => {
+    if (pendente === null) limparSelecao(); else selecionar(pendente);
+  });
+  document.getElementById('confirmar').focus({preventScroll:true});
+}
+
+/* ---- etapa 2: revelar gabarito ---- */
+function revelar(chosen){
+  if (estado !== 'quiz') return;
+  const q = QUIZ[idx];
+  const fb = document.getElementById('fb');
+  if (fb.dataset.done) return;
+  fb.dataset.done = '1';
+
+  const ok = chosen >= 0 && q.alternativas[chosen].ok;
+  answers.push({i: idx, chosen, ok, tema: q.tema});
+  pendente = null;
+  marcarSessao();
+
+  document.querySelectorAll('.opt').forEach(el => {
+    const i = parseInt(el.dataset.i, 10);
+    const a = q.alternativas[i];
+    el.classList.remove('sel');
+    el.classList.add('locked');
+    if (a.ok){
+      el.classList.add('correct');
+      el.insertAdjacentHTML('beforeend', '<span class="mark">✓</span>');
+    } else if (i === chosen){
+      el.classList.add('wrong');
+      el.insertAdjacentHTML('beforeend', '<span class="mark">✕</span>');
+    } else {
+      el.classList.add('dim');
+    }
+  });
+
+  const why = q.alternativas.map((a, i) => {
+    const cls = a.ok ? 'good' : 'bad';
+    const picked = i === chosen ? ' picked' : '';
+    return `<li class="${cls}${picked}"><b class="lbl">${LETTERS[i]}</b>${a.porque}</li>`;
+  }).join('');
+
+  const verdict = chosen === -1
+    ? `<div class="verdict no">⏭ Você pulou esta questão</div>`
+    : ok
+      ? `<div class="verdict ok">✓ Resposta correta</div>`
+      : `<div class="verdict no">✕ Resposta incorreta — a correta é a letra ${LETTERS[q.alternativas.findIndex(a => a.ok)]}</div>`;
+
+  const lic = LICOES[q.licao];
+  const btnAula = lic ? `
+    <button class="lesson-btn" id="abrirAula" type="button">
+      <span class="ico">📘</span>
+      <span class="lbl">Aprender o assunto do zero
+        <small>${lic.titulo}</small></span>
+      <span class="arrow">→</span>
+    </button>` : '';
+
+  fb.innerHTML = `
+    <div class="fb">
+      ${verdict}
+      <p class="concept">${q.conceito}</p>
+      <ul class="why">${why}</ul>
+      ${btnAula}
+    </div>`;
+
+  const abrir = document.getElementById('abrirAula');
+  if (abrir) abrir.addEventListener('click', () => abrirLicao(q.licao));
+
+  const nextBtn = document.getElementById('next');
+  nextBtn.disabled = false;
+  nextBtn.textContent = (idx === QUESTIONS.length - 1) ? 'Ver resultado' : 'Próxima';
+  document.getElementById('skip').style.display = 'none';
+  document.getElementById('hint').textContent = ok ? 'Boa. Enter para continuar.' : 'Leia as explicações e siga com Enter.';
+  nextBtn.focus({preventScroll:true});
+}
+
+function next(){
+  const fb = document.getElementById('fb');
+  if (!fb || !fb.dataset.done) return;
+  idx++;
+  if (idx >= QUESTIONS.length) return results();
+  marcarSessao();
+  renderQuestion();
+}
+
+function encerrarPorTempo(){
+  pararTimer();
+  results(true);
+}
+
+function results(porTempo){
+  estado = 'done';
+  pararTimer();
+  limparSessao();
+
+  const segUsados = porTempo ? LIMITE_SEG : Math.min(LIMITE_SEG, Math.round((Date.now() - inicioEm) / 1000));
+  fill.style.width = '100%';
+
+  const right = answers.filter(a => a.ok).length;
+  const total = QUESTIONS.length;
+  const pct = Math.round((right / total) * 100);
+  const semResposta = total - answers.length;
+
+  logAdd(porTempo ? 'tempo' : 'concluiu',
+         `tentativa ${tentativa} — ${right}/${total} (${pct}%) em ${fmt(segUsados)}`);
+
+  const byTheme = {};
+  answers.forEach(a => {
+    byTheme[a.tema] = byTheme[a.tema] || {t:0, ok:0};
+    byTheme[a.tema].t++;
+    if (a.ok) byTheme[a.tema].ok++;
+  });
+
+  const rows = Object.entries(byTheme).map(([tema, v]) => {
+    const p = Math.round((v.ok / v.t) * 100);
+    const cls = p >= 80 ? 'ok' : p >= 50 ? 'mid' : 'no';
+    return `<tr><td>${tema}</td><td class="num">${v.ok}/${v.t}</td>
+            <td class="num"><span class="pill ${cls}">${p}%</span></td></tr>`;
+  }).join('');
+
+  const errors = answers.filter(a => !a.ok);
+  const rev = errors.length
+    ? `<ul class="rev-list">${errors.map(a => {
+        const q = QUIZ[a.i];
+        const corr = q.alternativas.find(x => x.ok);
+        return `<li><b>Questão ${a.i + 1} · ${q.tema}</b>
+                  ${a.chosen === -1 ? 'Você pulou. ' : ''}Correta (${LETTERS[q.alternativas.findIndex(x => x.ok)]}): ${corr.t}</li>`;
+      }).join('')}</ul>`
+    : `<p class="sub" style="margin-top:18px">Nenhum erro. Nesse nível, vale revisar só os detalhes de nomenclatura de radicais (sec-, terc-, iso-) antes da prova.</p>`;
+
+  const msg = pct >= 85 ? 'Muito bom — você domina a classificação de cadeias.'
+            : pct >= 65 ? 'Bom caminho. Os erros estão concentrados em poucos temas: releia a tabela.'
+            : pct >= 45 ? 'Base em construção. Refaça as questões erradas com a explicação ao lado.'
+            : 'Vale voltar à teoria: tetravalência, classificação de carbonos e os três critérios de cadeia.';
+
+  const rr = resumoLog();
+  count.innerHTML = '<b>' + total + '</b> / ' + total;
+
+  stage.innerHTML = `
+    <section class="card">
+      <span class="chip">Resultado</span>
+      ${porTempo ? `<div class="banner">⏱ Tempo esgotado — o simulado foi encerrado e corrigido com as respostas já registradas.</div>` : ''}
+      <div class="score">
+        <div class="ring" style="--p:${pct}"><span>${pct}%</span></div>
+        <div class="score-txt">
+          <h2>${right} de ${total} corretas</h2>
+          <p>${msg}</p>
+        </div>
+      </div>
+      <div class="meta-row">
+        <span>Tentativa: <b>${tentativa}ª</b></span>
+        <span>Tempo: <b>${fmt(segUsados)}</b>${porTempo ? ' (limite)' : ' de 50:00'}</span>
+        <span>Em branco: <b>${semResposta}</b></span>
+        <span>Média por questão: <b>${answers.length >= 3 ? fmt(segUsados / answers.length) : '—'}</b></span>
+        <span>Reinícios + saídas: <b>${rr.reinicios + rr.interrupcoes}</b></span>
+      </div>
+      <table>
+        <thead><tr><th>Tema</th><th class="num">Acertos</th><th class="num">%</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <h3 style="font-size:15px;margin:22px 0 0">Revisar antes da prova</h3>
+      ${rev}
+      <div class="actions">
+        <span class="hint">Cada tentativa sorteia novas posições.</span>
+        <button class="btn ghost" id="inicio" type="button">Tela inicial</button>
+        <button class="btn" id="again" type="button">Refazer o simulado</button>
+      </div>
+    </section>`;
+
+  document.getElementById('again').addEventListener('click', () => comecar(true, 'reiniciou'));
+  document.getElementById('inicio').addEventListener('click', telaInicial);
+  renderLog();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ---------------- painel de registro ---------------- */
+document.getElementById('logToggle').addEventListener('click', () => {
+  const list = document.getElementById('logList');
+  const foot = document.getElementById('logFoot');
+  const abrir = list.hidden;
+  list.hidden = !abrir;
+  foot.hidden = !abrir || !logGet().length;
+  document.getElementById('logToggle').textContent = abrir ? 'Ocultar' : 'Histórico';
+});
+
+document.getElementById('logClear').addEventListener('click', () => {
+  lsSet(K_LOG, []);
+  renderLog();
+  const list = document.getElementById('logList');
+  list.hidden = true;
+  document.getElementById('logFoot').hidden = true;
+  document.getElementById('logToggle').textContent = 'Histórico';
+});
+
+/* ---------------- aula do assunto (modal) ---------------- */
+let scrollAntes = 0;
+
+function renderLicao(id){
+  const l = LICOES[id];
+  if (!l) return '';
+
+  const corpo = l.blocos.map(b => {
+    if (b.t === 'h')   return `<h3>${b.v}</h3>`;
+    if (b.t === 'p')   return `<p>${b.v}</p>`;
+    if (b.t === 'formula') return `<div class="lesson-form">${b.v}${b.leg ? `<span class="leg">${b.leg}</span>` : ''}</div>`;
+    if (b.t === 'figura') return b.v;
+    if (b.t === 'destaque') return `<div class="lesson-hi">${b.v}</div>`;
+    if (b.t === 'lista') return `<ul>${b.v.map(x => `<li>${x}</li>`).join('')}</ul>`;
+    return '';
+  }).join('');
+
+  const erros = (l.erros && l.erros.length) ? `
+    <div class="lesson-erros">
+      <p class="tit">Onde todo mundo erra</p>
+      <ul>${l.erros.map(x => `<li>${x}</li>`).join('')}</ul>
+    </div>` : '';
+
+  return `
+    <div class="lesson-head">
+      <div style="flex:1;min-width:0">
+        <p class="eyebrow">Aula · Química Orgânica</p>
+        <h2>${l.titulo}</h2>
+      </div>
+      <button class="lesson-close" id="fecharAula" type="button" aria-label="Fechar">✕</button>
+    </div>
+    <div class="lesson-body">
+      <p class="lesson-resumo">${l.resumo}</p>
+      ${corpo}
+      ${erros}
+    </div>
+    <div class="lesson-foot">
+      <button class="btn ghost" id="fecharAula2" type="button">Voltar para a questão</button>
+      <button class="btn" id="entendi" type="button">Entendi, continuar</button>
+    </div>`;
+}
+
+function abrirLicao(id){
+  const modal = document.getElementById('modal');
+  const box   = document.getElementById('lesson');
+  if (!modal || !LICOES[id]) return;
+  scrollAntes = window.scrollY;
+  box.innerHTML = renderLicao(id);
+  modal.classList.add('open');
+  modal.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  document.getElementById('fecharAula').addEventListener('click', fecharLicao);
+  document.getElementById('fecharAula2').addEventListener('click', fecharLicao);
+  document.getElementById('entendi').addEventListener('click', fecharLicao);
+}
+
+function fecharLicao(){
+  const modal = document.getElementById('modal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+  document.getElementById('lesson').innerHTML = '';
+  window.scrollTo({top: scrollAntes, behavior: 'auto'});
+  const n = document.getElementById('next');
+  if (n) n.focus({preventScroll:true});
+}
+
+document.addEventListener('click', e => {
+  if (e.target && e.target.id === 'modal') fecharLicao();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape'){
+    const m = document.getElementById('modal');
+    if (m && m.classList.contains('open')){ e.preventDefault(); e.stopPropagation(); fecharLicao(); }
+  }
+}, true);
+
+/* ---------------- teclado ---------------- */
+document.addEventListener('keydown', e => {
+  const modalAberto = document.getElementById('modal') && document.getElementById('modal').classList.contains('open');
+  if (modalAberto) return;              // aula aberta: teclado do quiz fica inativo
+  if (estado === 'intro'){
+    if (e.key === 'Enter'){ e.preventDefault(); comecar(true); }
+    return;
+  }
+  if (estado !== 'quiz') return;
+  const fb = document.getElementById('fb');
+  if (!fb) return;
+
+  if (fb.dataset.done){
+    if (e.key === 'Enter'){ e.preventDefault(); next(); }
+    return;
+  }
+  if (/^[1-5]$/.test(e.key)){
+    const i = parseInt(e.key, 10) - 1;
+    if (i < QUIZ[idx].alternativas.length){ e.preventDefault(); selecionar(i); }
+    return;
+  }
+  if (e.key === 'Enter' && pendente !== null){ e.preventDefault(); confirmar(); }
+  if (e.key === 'Escape' && pendente !== null){ e.preventDefault(); limparSelecao(); }
+});
+
+/* ---------------- ao sair no meio da tentativa ---------------- */
+window.addEventListener('pagehide', () => { if (estado === 'quiz') marcarSessao(); });
+window.addEventListener('beforeunload', () => { if (estado === 'quiz') marcarSessao(); });
+
+/* ---------------- boot ---------------- */
+registrarSaidaAnterior();
+renderLog();
+telaInicial();
+</script>
+</body>
+</html>
+
