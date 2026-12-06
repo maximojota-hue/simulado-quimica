@@ -499,6 +499,98 @@ const SVG_CADEIAS = `
 <span class="cap">Toda cadeia responde as 4 perguntas. Cuidado no criterio 4: o heteroatomo (O, N, S) so torna a cadeia heterogenea quando esta <b>entre</b> dois carbonos; na ponta (alcool, aldeido), a cadeia e homogenea.</span>
 </div>`;
 
+// citral: duas duplas C=C, duas metilas (ramos) e um CHO terminal (O na ponta = homogenea)
+const SVG_CITRAL = `
+<div class="figura">
+<svg viewBox="0 0 440 150" role="img" aria-label="Estrutura do citral com as duas duplas, duas metilas e o aldeido terminal">
+  <text x="10" y="22" fill="#4338ca" font-size="12" font-weight="700">CITRAL (aroma de limao)</text>
+  <text x="14" y="78" fill="#242736" font-size="13" font-family="monospace">CH&#8323;&#8211;C(CH&#8323;)=CH&#8211;CH&#8322;&#8211;CH&#8322;&#8211;C(CH&#8323;)=CH&#8211;CHO</text>
+  <text x="14" y="52" fill="#4f46e5" font-size="11">&#8593; duas duplas C=C &#8594; insaturada</text>
+  <text x="14" y="104" fill="#b91c1c" font-size="11">&#8595; duas metilas C(CH&#8323;) &#8594; ramificada</text>
+  <text x="14" y="130" fill="#15803d" font-size="11">CHO = aldeido: O na PONTA &#8594; cadeia homogenea</text>
+</svg>
+<span class="cap">Duas duplas C=C &#8594; <b>insaturada</b>. Duas metilas presas no meio &#8594; <b>ramificada</b>. O oxigenio esta no aldeido terminal (CHO), fora da cadeia &#8594; <b>homogenea</b> (a pegadinha).</span>
+</div>`;
+
+// nucleo esteroidal da testosterona: 3 aneis de 6 + 1 de 5, junções = C terciarios/quaternarios
+const SVG_TESTOSTERONA = `
+<div class="figura">
+<svg viewBox="0 0 340 200" role="img" aria-label="Nucleo esteroidal da testosterona com quatro aneis e as juncoes de carbono">
+  <text x="10" y="22" fill="#4338ca" font-size="12" font-weight="700">NUCLEO ESTEROIDAL (4 aneis)</text>
+  <polygon points="55,110 55,70 90,50 125,70 125,110 90,130" fill="none" stroke="#4b5060" stroke-width="2"/>
+  <polygon points="125,70 125,110 160,130 195,110 195,70 160,50" fill="none" stroke="#4b5060" stroke-width="2"/>
+  <polygon points="195,70 195,110 230,130 265,110 265,70 230,50" fill="none" stroke="#4b5060" stroke-width="2"/>
+  <polygon points="265,70 265,110 300,120 312,88 285,58" fill="none" stroke="#4b5060" stroke-width="2"/>
+  <text x="30" y="92" fill="#b91c1c" font-size="13" font-weight="700">O</text>
+  <line x1="42" y1="88" x2="55" y2="88" stroke="#b91c1c" stroke-width="2"/>
+  <line x1="42" y1="92" x2="55" y2="92" stroke="#b91c1c" stroke-width="2"/>
+  <text x="18" y="112" fill="#b91c1c" font-size="10">C=O (C3)</text>
+  <text x="305" y="70" fill="#15803d" font-size="12" font-weight="700">OH</text>
+  <text x="298" y="54" fill="#15803d" font-size="10">(C17)</text>
+  <circle cx="125" cy="70" r="4" fill="#4f46e5"/><text x="118" y="46" fill="#4f46e5" font-size="10">quatern.</text>
+  <circle cx="195" cy="70" r="4" fill="#4f46e5"/>
+  <circle cx="125" cy="110" r="4" fill="#f59e0b"/>
+  <circle cx="195" cy="110" r="4" fill="#f59e0b"/>
+  <circle cx="265" cy="70" r="4" fill="#f59e0b"/>
+  <circle cx="265" cy="110" r="4" fill="#f59e0b"/>
+  <text x="120" y="175" fill="#f59e0b" font-size="11">&#9679; 4 juncoes com 3 vizinhos C = terciarios</text>
+  <text x="120" y="192" fill="#4f46e5" font-size="11">&#9679; C10 e C13 carregam metila = quaternarios</text>
+</svg>
+<span class="cap">Quatro aneis condensados (3 de 6 carbonos + 1 de 5). Nas junções, os carbonos com <b>tres</b> vizinhos de carbono sao terciarios (sao 4); os que ainda seguram uma metila (C10, C13) tem <b>quatro</b> vizinhos &#8594; quaternarios.</span>
+</div>`;
+
+// UFV: as cinco estruturas I-V, marcando quais sao ramificadas
+const SVG_UFV = `
+<div class="figura">
+<svg viewBox="0 0 400 220" role="img" aria-label="As cinco estruturas da questao UFV e quais sao cadeias ramificadas">
+  <text x="10" y="20" fill="#4338ca" font-size="12" font-weight="700">AS CINCO CADEIAS</text>
+  <text x="14" y="48" fill="#6b7280" font-size="12">I)</text>  <text x="40" y="48" fill="#242736" font-size="13" font-family="monospace">H&#8323;C(CH&#8322;)&#8323;CH&#8323;</text>        <text x="250" y="48" fill="#6b7280" font-size="11">normal (linear)</text>
+  <text x="14" y="78" fill="#6b7280" font-size="12">II)</text> <text x="40" y="78" fill="#242736" font-size="13" font-family="monospace">C(CH&#8323;)&#8323;CH&#8322;CH&#8323;</text>        <text x="250" y="78" fill="#15803d" font-size="11" font-weight="700">RAMIFICADA (C quatern.)</text>
+  <text x="14" y="108" fill="#6b7280" font-size="12">III)</text><text x="40" y="108" fill="#242736" font-size="13" font-family="monospace">H&#8323;CCH&#8322;CH(CH&#8323;)&#8322;</text>      <text x="250" y="108" fill="#15803d" font-size="11" font-weight="700">RAMIFICADA (C terciar.)</text>
+  <text x="14" y="138" fill="#6b7280" font-size="12">IV)</text> <text x="40" y="138" fill="#242736" font-size="13" font-family="monospace">CH&#8323;CH&#8322;CH(OH)CH&#8323;</text>     <text x="250" y="138" fill="#b91c1c" font-size="11">normal (OH nao ramifica)</text>
+  <text x="14" y="168" fill="#6b7280" font-size="12">V)</text>  <text x="40" y="168" fill="#242736" font-size="13" font-family="monospace">H&#8323;CCHBrCHBrCH&#8323;</text>       <text x="250" y="168" fill="#b91c1c" font-size="11">normal (Br nao ramifica)</text>
+  <text x="14" y="202" fill="#4f46e5" font-size="11" font-weight="700">Ramificadas = II e III (tem carbono que segura 3 ou 4 outros carbonos).</text>
+</svg>
+<span class="cap">Ramo e <b>carbono</b> que segura 3 ou 4 outros carbonos (terciario/quaternario). OH (IV) e Br (V) sao substituintes numa cadeia reta &#8594; <b>nao</b> contam como ramificacao. So II e III sao ramificadas.</span>
+</div>`;
+
+// pent-1-eno: cinco carbonos, dupla no C1
+const SVG_PENTENO = `
+<div class="figura">
+<svg viewBox="0 0 440 160" role="img" aria-label="Estrutura do pent-1-eno mostrando a dupla ligacao no carbono 1">
+  <text x="10" y="22" fill="#4338ca" font-size="12" font-weight="700">PENT-1-ENO (5 C, dupla no C1)</text>
+  <text x="14" y="78" fill="#242736" font-size="16" font-family="monospace">H&#8322;C=CH&#8211;CH&#8322;&#8211;CH&#8322;&#8211;CH&#8323;</text>
+  <text x="18" y="100" fill="#6b7280" font-size="11">C1</text>
+  <text x="58" y="100" fill="#6b7280" font-size="11">C2</text>
+  <text x="110" y="100" fill="#6b7280" font-size="11">C3</text>
+  <text x="162" y="100" fill="#6b7280" font-size="11">C4</text>
+  <text x="214" y="100" fill="#6b7280" font-size="11">C5</text>
+  <line x1="20" y1="58" x2="70" y2="58" stroke="#4f46e5" stroke-width="2"/>
+  <text x="18" y="50" fill="#4f46e5" font-size="11">dupla comeca no C1 &#8594; "1-eno"</text>
+  <text x="14" y="128" fill="#6b7280" font-size="10.5">pent = 5 C &#183; en = dupla &#183; numera-se pelo lado que da o MENOR numero</text>
+  <text x="14" y="145" fill="#6b7280" font-size="10.5">a dupla ligacao.</text>
+</svg>
+<span class="cap">Nome IUPAC: <b>pent</b> (5 carbonos) + <b>1-en</b> (dupla comecando no C1) + <b>o</b> (hidrocarboneto). Se a dupla comecasse no C2 seria pent-2-eno.</span>
+</div>`;
+
+// isomeria de funcao: eter dimetilico x etanol, mesma formula C2H6O
+const SVG_ISOFUNCAO = `
+<div class="figura">
+<svg viewBox="0 0 360 180" role="img" aria-label="Isomeria de funcao entre eter dimetilico e etanol, ambos C2H6O">
+  <text x="10" y="22" fill="#4338ca" font-size="12" font-weight="700">MESMA FORMULA C&#8322;H&#8326;O, FUNCOES DIFERENTES</text>
+  <text x="30" y="70" fill="#242736" font-size="15" font-family="monospace">H&#8323;C&#8211;O&#8211;CH&#8323;</text>
+  <text x="30" y="92" fill="#15803d" font-size="12" font-weight="700">eter dimetilico (eter)</text>
+  <text x="40" y="110" fill="#6b7280" font-size="11">O ENTRE dois carbonos</text>
+  <text x="200" y="70" fill="#242736" font-size="15" font-family="monospace">H&#8323;C&#8211;CH&#8322;&#8211;OH</text>
+  <text x="200" y="92" fill="#15803d" font-size="12" font-weight="700">etanol (alcool)</text>
+  <text x="210" y="110" fill="#6b7280" font-size="11">OH na PONTA</text>
+  <line x1="180" y1="40" x2="180" y2="120" stroke="#e3e6ee" stroke-width="1"/>
+  <text x="30" y="150" fill="#4f46e5" font-size="12" font-weight="700">Mesmos atomos, arranjos diferentes.</text>
+  <text x="30" y="168" fill="#6b7280" font-size="11">Funcao diferente (eter x alcool) = isomeria plana DE FUNCAO.</text>
+</svg>
+<span class="cap">Os dois tem a mesma formula molecular (C&#8322;H&#8326;O) mas funcoes diferentes: no eter o O fica <b>entre</b> os carbonos; no etanol e um <b>OH</b> na ponta. Mesma formula + funcao diferente = isomeria <b>de funcao</b>.</span>
+</div>`;
+
 const QUESTIONS = [
   {
     tema: "História da Química Orgânica",
@@ -614,6 +706,7 @@ const QUESTIONS = [
   {
     tema: "Classificação de cadeias",
     enunciado: "(UFRGS) O citral, CH₃–C(CH₃)=CH–CH₂–CH₂–C(CH₃)=CH–CHO, tem cadeia classificada como:",
+    figura: SVG_CITRAL,
     estrutura: "CH₃–C(CH₃)=CH–CH₂–CH₂–C(CH₃)=CH–CHO",
     conceito: "O O do aldeído está na <b>ponta</b> (C=O terminal), fora da cadeia → homogênea. As duas duplas dão a insaturação; as duas metilas dão a ramificação. 🧠 Bizu: aldeído/álcool/ácido têm O na ponta → cadeia homogênea, apesar do oxigênio.",
     licao: "cadeias",
@@ -633,6 +726,7 @@ const QUESTIONS = [
   {
     tema: "Classificação de cadeias",
     enunciado: "(UFV-MG) Considerando os compostos I) H₃C(CH₂)₃CH₃, II) C(CH₃)₃CH₂CH₃, III) H₃CCH₂CH(CH₃)₂, IV) CH₃CH₂CH(OH)CH₃, V) H₃CCHBrCHBrCH₃, são cadeias ramificadas:",
+    figura: SVG_UFV,
     conceito: "Ramificada = tem carbono terciário ou quaternário (mais de duas pontas). Insaturação, heteroátomo e halogênio NÃO contam como ramificação. 🧠 Bizu: ramo = carbono que 'segura' 3 ou 4 outros carbonos.",
     licao: "cadeias",
     alternativas: [
@@ -651,6 +745,7 @@ const QUESTIONS = [
   {
     tema: "Testosterona (UERJ)",
     enunciado: "(UERJ) A testosterona tem núcleo esteroidal com 4 anéis condensados. O número de carbonos terciários na molécula é:",
+    figura: SVG_TESTOSTERONA,
     estrutura: "Núcleo esteroidal: 3 anéis de 6 + 1 de 5 · C=O no C3 · OH no C17 · metilas em C10 e C13",
     conceito: "Nas junções dos anéis, 4 carbonos recebem 3 ligações C–C (terciários) e 2 recebem 4 (quaternários, os que seguram as metilas). 🧠 Bizu: nas junções, quem carrega metila é quaternário; os outros das junções são terciários.",
     licao: "carbonos",
@@ -782,6 +877,7 @@ const QUESTIONS = [
   {
     tema: "Nomenclatura",
     enunciado: "Qual fórmula corresponde ao <strong>pent-1-eno</strong>?",
+    figura: SVG_PENTENO,
     conceito: "Nome IUPAC = prefixo (nº de C) + infixo (ligação) + sufixo (função). Pent=5C; 1-en=dupla no C1; o=hidrocarboneto. 🧠 Bizu: an=só simples, en=dupla (<b>e</b>), in=tripla (<b>i</b>); o número diz onde começa a insaturação.",
     licao: "nomenclatura",
     alternativas: [
@@ -856,6 +952,7 @@ const QUESTIONS = [
   {
     tema: "Isomeria",
     enunciado: "O éter dimetílico (H₃C–O–CH₃) e o etanol (H₃C–CH₂–OH) têm a mesma fórmula molecular C₂H₆O, mas funções diferentes. Eles são isômeros:",
+    figura: SVG_ISOFUNCAO,
     conceito: "Mesma fórmula molecular + funções diferentes = isomeria plana <b>de função</b>. 🧠 Bizu: mesma 'receita' de átomos (C₂H₆O), 'pratos' diferentes (éter vs álcool) = isomeria de função.",
     licao: "isomeria",
     alternativas: [
